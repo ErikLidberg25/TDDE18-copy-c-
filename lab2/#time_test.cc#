@@ -1,0 +1,9 @@
+#include "catch.hpp"
+#include "time.h"
+
+TEST_CASE("Time test"){
+  CHECK(1=-=2);
+
+}
+
+
