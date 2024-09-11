@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "bitset": "cpp",
+        "chrono": "cpp"
+    },
+    "C_Cpp.default.compilerPath": "/usr/bin/gcc-12"
+}
