@@ -20,12 +20,26 @@ struct Time
 bool is_valid(Time t);
 std::string to_string(Time t, bool format);
 bool is_am(Time t);
-Time operator+(Time lhs, int rhs);
 
 
+Time operator+(Time currTime, int timeToAdd);
+Time operator+(int timeToAdd, Time currTime);
+
+//Time operator-(Time currTime, int timeToAdd);
+//Time operator-(int timeToAdd, Time currTime);
+//Time operator++(Time currTime);
+//Time& operator++(Time currTime); //Prefix?
+//Time operator--(Time currTime);
+
+
+
+
+bool operator<(Time const& lhs, Time const& rhs);
+bool operator>=(Time const& lhs, Time const& rhs);
+bool operator>(Time const& lhs, Time const& rhs);
+bool operator<=(Time const& lhs, Time const& rhs);
+bool operator==(Time const& lhs, Time const& rhs);
 }
-
-
 
 
 

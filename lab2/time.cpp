@@ -59,11 +59,12 @@ namespace T{
 
 
 
+
     //////////////////////////////////////////////////////////////////// operators:
 
     /////////////////////////////////////////// Helpers
 
-    void time_converter( int& currTime, int& timeToAdd, int mod){
+    void time_converter(int& currTime, int& timeToAdd, int mod){
         
         
         timeToAdd = currTime + timeToAdd;
@@ -86,7 +87,7 @@ namespace T{
 
         return currTime;
     }
-    Time operator+(int timeToAdd, Time currTime){
+    Time operator+(int timeToAdd, Time& currTime){
 
         return currTime + timeToAdd;
     }
@@ -94,13 +95,35 @@ namespace T{
 
 
 
+
+
+}
+
     ///////////////////////////////// Compareative operators:
 
-    bool operator+(Time lhs, Time rhs){
+    bool T::operator<(Time const& lhs, Time const& rhs){
 
-        if (lhs.hours < rhs.hours) 
+        if ((lhs.hours < rhs.hours) or (lhs.hours == rhs.hours && (lhs.minutes < rhs.minutes)) or (lhs.minutes == rhs.minutes && (lhs.seconds < rhs.seconds))) {
             return true;
+        } 
+        return false;
 
+    }
+
+    bool T::operator>=(Time const& lhs, Time const& rhs){
+        return !(lhs < rhs);
+    }
+
+    bool T::operator>(Time const& lhs, Time const& rhs){
+        return rhs < lhs;
+    }
+
+    bool T::operator<=(Time const& lhs, Time const& rhs){
+        return !(lhs > rhs);
+    }
+
+    bool T::operator==(Time const& lhs, Time const& rhs){
+        return !(lhs < rhs) && !(lhs > rhs);
     }
 
 
@@ -108,8 +131,6 @@ namespace T{
 
 
 
-
-}
 //Is_am()
 
 //Additionoperator
