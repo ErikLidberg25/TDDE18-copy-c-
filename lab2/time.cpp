@@ -13,30 +13,30 @@ namespace T{
     //Is_Valid()
     bool is_valid(Time t){
 
-        if ((t.hours < 24 && t.hours >= 0) && (t.minutes < 60 && t.minutes >= 0) && (t.seconds < 60 && seconds >= 0)){
+        if ((t.hours < 24 && t.hours >= 0) && (t.minutes < 60 && t.minutes >= 0) && (t.seconds < 60 && t.seconds >= 0)){
             return true;
         }
         
         
         return false;
     }
-    string to_string(bool format) {
+    string to_string(Time t, bool format) {
         // Determine AM/PM and convert 24-hour format to 12-hour format
         std::ostringstream oss;
         string period = "";
         
-        int displayHours = hours;
+        int displayHours = t.hours;
         if (format)
         {
-            displayHours = hours % 12;
+            displayHours = t.hours % 12;
             if (displayHours == 0) displayHours = 12;  // Special case: 12:00 AM/PM
-            period = this->is_am() ? " [am]" : " [pm]";
+            period = is_am(t) ? " [am]" : " [pm]";
 
         }
         // Use a stringstream to format the string with zero-padded minutes and seconds
         oss << std::setw(2) << std::setfill('0') << displayHours << ":"
-            << std::setw(2) << std::setfill('0') << minutes << ":"
-            << std::setw(2) << std::setfill('0') << seconds << period;
+            << std::setw(2) << std::setfill('0') << t.minutes << ":"
+            << std::setw(2) << std::setfill('0') << t.seconds << period;
 
 
         
@@ -44,18 +44,35 @@ namespace T{
     }
 
 
-    bool is_am(){
-        return (hours < 12);
+    bool is_am(Time t){
+        return (t.hours < 12);
     }
-    Time::operator+(int rhs){
 
-        if ((this->seconds + rhs) < 60){
-            this->seconds = this->seconds + rhs;
-            Time t{*this};
-            return t;
 
-        }
-        return *this;
+    void time_converter( int& currTime, int& timeToAdd, int mod){
+        
+        
+        timeToAdd = currTime + timeToAdd;
+        currTime = timeToAdd % mod;
+        timeToAdd = timeToAdd / mod;
+
+    }
+
+    Time operator+(Time currTime, int timeToAdd){
+
+        // if ((lhs.seconds + rhs) < 60){
+        //     lhs.seconds = lhs.seconds + rhs;
+        //    // Time t{*this};
+        //     return lhs;
+        // }
+
+
+        
+        time_converter(currTime.seconds, timeToAdd, 60);
+        time_converter(currTime.minutes, timeToAdd, 60);
+        time_converter(currTime.hours, timeToAdd, 24);
+
+        return currTime;
     }
 }
 //Is_am()

@@ -17,9 +17,9 @@ struct Time
 };
 
             
-bool is_valid();
-std::string to_string(bool format);
-bool is_am();
+bool is_valid(Time t);
+std::string to_string(Time t, bool format);
+bool is_am(Time t);
 Time operator+(Time lhs, int rhs);
 
 
