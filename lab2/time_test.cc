@@ -49,25 +49,31 @@ TEST_CASE("Time test"){
    
   }
    SECTION("+ test"){
-
-    T::Time t {0, 0, 0};
-    string s = "00:00:05";
-    T::Time t2 = t+5;
-    string s2 = "05:50:47";
-    string s3 = "01:50:47";
+    //Constants to help make times
     int const& hour = 60*60;
     int const& minutes = 60;
     int const& seconds = 1;
+
+    //String examples
+    string s = "00:00:05";
+    string s2 = "05:50:47";
+    string s3 = "01:50:47";
+    string s5 = "00:00:00";
+  
     //addera + -36 000
+
+    T::Time t {0, 0, 0};
+    T::Time t2 = t+5;
     T::Time t3 = t + (hour*5+minutes*50+seconds*47);
     T::Time t4 = t + (hour*25+minutes*50+seconds*47);
-
+    T::Time t5 = t + (86400);
 
     CHECK(strcmp(T::to_string(t2, false).c_str(), s.c_str())==0);
     std::cout<<to_string(t3, false)<<endl;
     CHECK(strcmp(T::to_string(t3, false).c_str(), s2.c_str())==0);
     std::cout<<to_string(t4, false)<<endl;
     CHECK(strcmp(T::to_string(t4, false).c_str(), s3.c_str())==0);
+    CHECK(strcmp(T::to_string(t5, false).c_str(), s5.c_str()) == 0);
     
   }
 
