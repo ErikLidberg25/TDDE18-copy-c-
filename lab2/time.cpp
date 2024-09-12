@@ -1,7 +1,5 @@
 #include "time.h"
-#include <iomanip>  // for std::setw and std::setfill
-#include <sstream>  // for std::ostringstream
-#include <iostream>
+
 
 
 //Constructor
@@ -46,9 +44,9 @@ namespace T{
 
         }
         // Use a stringstream to format the string with zero-padded minutes and seconds
-        oss << std::setw(2) << std::setfill('0') << displayHours << ":"
-            << std::setw(2) << std::setfill('0') << t.minutes << ":"
-            << std::setw(2) << std::setfill('0') << t.seconds << period;
+        oss << setw(2) << setfill('0') << displayHours << ":"
+            << setw(2) << setfill('0') << t.minutes << ":"
+            << setw(2) << setfill('0') << t.seconds << period;
 
         return oss.str();
     }
@@ -56,6 +54,7 @@ namespace T{
 
 
   
+
 
 
 
@@ -74,7 +73,9 @@ namespace T{
     }
     ///////////////////////////////// +operators:
     Time operator+(Time currTime, int timeToAdd){
-
+        if (timeToAdd < 0){
+            return currTime - timeToAdd;
+        }
         if ((currTime.seconds + timeToAdd) < 60){ //To avoid unecessary operations later
             currTime.seconds = currTime.seconds + timeToAdd;
          
@@ -92,7 +93,26 @@ namespace T{
         return currTime + timeToAdd;
     }
     ///////////////////////////////// -operators:
+    Time operator-(Time const& currTime, int timeToSubtract){
+        Time t {0, 0, 0};
+        if (timeToSubtract < 0){
+            return currTime + timeToSubtract;
+        }
 
+        int timeLeft = (currTime.hours*60*60 + currTime.minutes*60 + currTime.seconds) - timeToSubtract;
+       
+        timeLeft = timeLeft%86400;
+        if (timeLeft < 0){
+            timeLeft = timeLeft + 86400;
+        }
+        t = t + timeLeft;
+
+        return t;
+    }
+    Time operator-(int timeToAdd, Time& currTime){
+
+        return currTime - timeToAdd;
+    }
 
 
 
@@ -128,6 +148,21 @@ namespace T{
 
 
 
+    ostream & T::operator<<(ostream& oss, Time const& time){
+        oss << setw(2) << setfill('0') << time.hours << ':' 
+            << setw(2) << setfill('0') << time.minutes << ':' 
+            << setw(2) << setfill('0') << time.seconds;
+        return oss;
+    }
+    istream & T::operator>>(istream& iss, Time& time){
+        char c {};
+        iss >> time.hours >> c >> time.minutes >> c >> time.seconds;
+        if (not is_valid(time)){
+            cout << "FAILFÖRFAM###########" << endl;
+            iss.setstate(ios_base::failbit);
+        }
+        return iss;
+    }
 
 
 
