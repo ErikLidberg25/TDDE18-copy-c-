@@ -1,7 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <list>
+#include <vector>
 #include <iomanip>
 using namespace std;
 
@@ -10,7 +10,7 @@ int main() {
     ifstream file("lorem.txt");
 
 
-    list<string> wordList{}; 
+    vector<string> wordList{}; 
     string word{};
     string short_word{};
     string long_word{}; 
@@ -49,10 +49,10 @@ int main() {
     }
     
 
-    cout << "There are " << wordList.size() << " words in the file."<< endl;
-    cout << "The shortest word was \"" << short_word << "\" with " << short_word.length() << " character(s)." << endl;
-    cout << "The longest word was \"" << long_word << "\" with " << long_word.length() << " character(s)." << endl;
-    cout << "The average length was " << fixed << setprecision(2) << sum_of_word_length/wordList.size() << " character(s)."<< endl;
+    cout << "There are " << wordList.size() << " words in the file."<< endl 
+    << "The shortest word was \"" << short_word << "\" with " << short_word.length() << " character(s)." << endl
+    << "The longest word was \"" << long_word << "\" with " << long_word.length() << " character(s)." << endl
+    << "The average length was " << fixed << setprecision(2) << sum_of_word_length/wordList.size() << " character(s)."<< endl;
 
 
     // Close the file
