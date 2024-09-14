@@ -34,14 +34,14 @@ int main() {
     cin >> ioInteger >> ioFloat;
     
 
-    cout << "The real is: " << setw(10) << setprecision(4) << ioFloat<< endl 
-    << "The integer is: " << setw(7) << ioInteger << '\n' << endl; 
+    cout << "The real is: " << setw(11) << setprecision(4) << ioFloat<< endl 
+    << "The integer is: " << setw(8) << ioInteger << '\n' << endl; 
     cin.ignore(1000, '\n');
 
     cout << "Enter one real and one integer number: "; 
     cin >> ioFloat>> ioInteger;
-    cout << "The real is: " << setw(10) << setfill('.') << ioFloat << endl
-    << "The integer is: " << setw(7) << ioInteger << '\n' << endl; 
+    cout << "The real is: " << setw(11) << setfill('.') << ioFloat << '\n'
+    << "The integer is: " << setw(8) << ioInteger << '\n' << endl; 
     cin.ignore(1000, '\n');
     
     cout << "Enter a character: "; 

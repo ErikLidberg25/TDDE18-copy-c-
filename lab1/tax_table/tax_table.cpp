@@ -10,6 +10,7 @@ int main() {
     float firstPrice{};
     float lastPrice{};
     float stride{};
+    int intStride{};
     float taxPercent{};
 
     int runs{};
@@ -41,11 +42,12 @@ int main() {
     while (true){
         cout << "Enter stride     : " ;
         cin >> stride;
+        intStride = stride*100; //Handling the 0.001 case, integer better than float in this case
         cin.ignore(1000, '\n');
-        if (!((stride * 100) < 1.0)){
-
-            cout << "ERROR: Stride must be at least 0.01" << endl;
+        if (((intStride) >= 1)){
+            break;
         }
+        cout << "ERROR: Stride must be at least 0.01" << endl;
     }
     
     while(true){
