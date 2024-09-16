@@ -3,7 +3,24 @@
 #include <string>
 using namespace std;
 
+// TODO: Complementary work: Use good variable names
+// Avoid using single letters or names that are misleading
 
+// TODO: Complementary work: Don't repeat multiple cout statements in
+// a row. Instead of this:
+//
+// cout << ...;
+// cout << ...;
+//
+// Do this:
+//
+// cout << …
+//      << ...;
+
+// TODO: Complementary work: Don't repeat sticky IO manipulators.
+// Every manipulator (except setw) will "stick" until a different
+// manipulator overrides it, so it is unnecessary to repeat them.
+//
 int main() {
   
     string ioString {};
@@ -89,8 +106,6 @@ int main() {
     cin >> ioString; 
     cout << ioString << "'\n" << endl;
     cin.ignore(1000, '\n');
-    
-
 
    return 0;
 }

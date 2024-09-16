@@ -5,6 +5,11 @@
 #include <iomanip>
 using namespace std;
 
+// TODO: Complementary work: Do not use a list to store all the words in the
+// read file.
+//
+// TODO: Complementary work: Do not explicitly close the ifstream.
+
 int main() {
     // Open the file
     ifstream file("lorem.txt");
@@ -56,7 +61,7 @@ int main() {
 
 
     // Close the file
-    file.close();
+    //file.close();
     
     return 0;
 }

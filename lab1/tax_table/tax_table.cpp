@@ -3,7 +3,28 @@
 #include <cmath>
 using namespace std;
 
-
+// TODO: Complementary work: When checking for errors in input, only
+// check the condition once per prompt.
+//
+// TODO: Complementary work: Include headers that you use,
+// do NOT include headers you do NOT use.
+//
+// TODO: Complementary work: Having a stride of 0.01 gives an error.
+// Hint: What data types are you comparing?
+//
+// TODO: Complementary work: Initialize variables with {} not =, including
+// counters in for-loops
+//
+// TODO: Complementary work: Use consistent indentation
+//
+// TODO: Complementary work: Have spaces between operators to
+// increase the codes readability
+//
+// TODO: Complementary work: Keep your lines shorter than 100 characters.
+// Hint: You can break a cout statement like this:
+// cout << …
+//      << .
+//
 
 int main() {
 
@@ -28,7 +49,7 @@ int main() {
             cout << "ERROR: First price must be at least 0 (zero) SEK" << endl;
     }
     
-    for(;;){//0.o
+    while(true){
         cout << "Enter last price : " ;
         cin >> lastPrice;
         cin.ignore(1000, '\n');
