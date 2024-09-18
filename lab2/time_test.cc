@@ -34,36 +34,114 @@ TEST_CASE("Arithmetic operators"){
     CHECK(strcmp(T::to_string(t5, false).c_str(), s5.c_str()) == 0);
     
   }
-   SECTION("- test"){
-    //Constants to help make times
-    int const& hour = 60*60;
-    int const& minutes = 60;
-    int const& seconds = 1;
+  // SECTION("Time++ test"){
+  //   int j {0};
+  //   int i {0};
+  //   j = i++;
+  //   cout << "Test post: " << i++ << endl;
+  //   cout << "Test post: " << j++ << endl;
+  //   cout << "Test post: " << j++ << endl;
+  //   i = 0;
+  //   j = 0;
 
-    //String examples
-    string s = "23:59:55";
-    string s2 = "19:00:00";
-    string s3 = "22:30:30";
-    string s5 = "00:00:00";
-    string s6 = "23:59:55";
-    //addera + -36 000
+  //   j = ++i;
+  //   cout << "Test pre: " << ++i << endl;
+  //   cout << "Test pre: " << ++j << endl;
+  //   cout << "Test pre: " << ++j << endl;
 
-    T::Time t {0, 0, 0};
-    T::Time t2 = t-5;
-    T::Time t3 = t - (hour*5+minutes*0+seconds*0);
-    T::Time t4 = t - (hour*1+minutes*29+seconds*30);
-    T::Time t5 = t - (86400);
-    T::Time t6 = t - (86405);
 
-    std::cout<<to_string(t2, false)<<endl;
-    CHECK(strcmp(T::to_string(t2, false).c_str(), s.c_str()) == 0);
-    std::cout<<to_string(t3, false)<<endl;
-    CHECK(strcmp(T::to_string(t3, false).c_str(), s2.c_str()) == 0);
-    std::cout<<to_string(t4, false)<<endl;
-    CHECK(strcmp(T::to_string(t4, false).c_str(), s3.c_str()) == 0);
-    std::cout<<to_string(t5, false)<<endl;
-    CHECK(strcmp(T::to_string(t5, false).c_str(), s5.c_str()) == 0);
-    CHECK(strcmp(T::to_string(t6, false).c_str(), s6.c_str()) == 0);
+
+
+  
+  
+  
+  // }  
+   SECTION("Time++ test"){
+
+    T::Time t1 {0, 0, 0};
+    T::Time t2 {19, 0, 0};
+    T::Time t3 {10, 1, 22};
+    T::Time t4 {22, 30, 30};
+    T::Time t5 {23, 59, 55};
+    T::Time t6 {22, 58, 59};
+    T::Time t7 {22, 59, 59};
+    T::Time t8 {23, 59, 59};
+
+    T::Time a1 {0, 0, 1};
+    T::Time a2 {19, 0, 1};
+    T::Time a3 {10, 1, 23};
+    T::Time a4 {22, 30, 31};
+    T::Time a5 {23, 59, 56};
+    T::Time a6 {22, 59, 0};
+    T::Time a7 {23, 0, 0};
+    T::Time a8 {0, 0, 0};
+
+    //Check for post-fix behaviour
+    t1++;
+    t2++;
+    t3++;
+    t4++;
+    t5++;
+    t6++;
+    t7++;
+    t8++;
+    //We should only see the value
+    CHECK(!(a1 == t1));
+    CHECK(!(a2 == t2));
+    CHECK(!(a3 == t3));
+    CHECK(!(a4 == t4));
+    CHECK(!(a5 == t5));
+    CHECK(!(a6 == t6));
+    CHECK(!(a7 == t7));
+    CHECK(!(a8 == t8));
+  
+    //Here we can see the function call and the return value
+    CHECK(a1 == t1++);
+    CHECK(a2 == t2++);
+    CHECK(a3 == t3++);
+    CHECK(a4 == t4++);
+    CHECK(a5 == t5++);
+    CHECK(a6 == t6++);
+    CHECK(a7 == t7++);
+    CHECK(a8 == t8++);
+    
+
+    
+  }
+  SECTION("Time++ test"){
+
+    T::Time t1 {0, 0, 0};
+    T::Time t2 {19, 0, 0};
+    T::Time t3 {10, 1, 22};
+    T::Time t4 {22, 30, 30};
+    T::Time t5 {23, 59, 55};
+    T::Time t6 {22, 58, 59};
+    T::Time t7 {22, 59, 59};
+    T::Time t8 {23, 59, 59};
+
+    T::Time a1 {0, 0, 1};
+    T::Time a2 {19, 0, 1};
+    T::Time a3 {10, 1, 23};
+    T::Time a4 {22, 30, 31};
+    T::Time a5 {23, 59, 56};
+    T::Time a6 {22, 59, 0};
+    T::Time a7 {23, 0, 0};
+    T::Time a8 {0, 0, 0};
+
+
+  
+
+    CHECK(a1 == ++t1);
+    CHECK(a2 == ++t2);
+    CHECK(a3 == ++t3);
+    CHECK(a4 == ++t4);
+    CHECK(a5 == ++t5);
+    CHECK(a6 == ++t6);
+    CHECK(a7 == ++t7);
+    CHECK(a8 == ++t8);
+    
+
+    
   }
  
 
@@ -83,10 +161,10 @@ TEST_CASE("Stream operators"){
 
     T::Time t1 {0, 0, 0};
     T::Time t2 {19, 0, 0};
-    T::Time t3 {10, 1, 22};;
-    T::Time t4 {22, 30, 30};;
-    T::Time t5 {23, 59, 55};;
-    T::Time t6 {02, 01, 0};;
+    T::Time t3 {10, 1, 22};
+    T::Time t4 {22, 30, 30};
+    T::Time t5 {23, 59, 55};
+    T::Time t6 {02, 01, 0};
     
    
 
@@ -128,10 +206,7 @@ TEST_CASE("Stream operators"){
     CHECK(strcmp((oss.str()).c_str(), s6.c_str()) == 0);
   }
 SECTION(">> test"){
-    stringstream iss {};
-    //iss.fail() visar om fail-flagga är satt
-    //.clear för reset flags
-    //.ignore() rensa buffert
+
 
     string s1 = "00:00:00";
     string s2 = "19:00:00";
@@ -139,52 +214,65 @@ SECTION(">> test"){
     string s4 = "22:30:30";
     string s5 = "23:59:55";
     string s6 = "02:01:00";
+    string s7 = "56:42:00";
+    string s8 = "00:98:00";
+    string s9 = "00:00:60";
 
-    T::Time t{0, 0, 0};
+
+    istringstream iss1(s1);
+    istringstream iss2(s2);
+    istringstream iss3(s3);
+    istringstream iss4(s4);
+    istringstream iss5(s5);
+    istringstream iss6(s6);
+    istringstream iss7(s7);
+    istringstream iss8(s8);
+    istringstream iss9(s9);
+
+
+
+
+
+    //iss.fail() visar om fail-flagga är satt
+    //.clear för reset flags
+    //.ignore() rensa buffert
+
+
+    T::Time t{5, 0, 0};
+
     T::Time t1 {0, 0, 0};
     T::Time t2 {19, 0, 0};
     T::Time t3 {10, 1, 22};;
     T::Time t4 {22, 30, 30};;
     T::Time t5 {23, 59, 55};;
     T::Time t6 {02, 01, 0};;
-    
-   
 
-    
-  
-
- 
-    
-    iss << s1;
-    iss >> t;
+    iss1 >> t;   
     CHECK(t == t1);
     
-    iss.clear();
-    iss << s2;
-    cout << iss.str() << endl;
-    iss >> t;
-    cout << iss.str() << endl;
-
+    iss2 >> t;
     CHECK(t == t2);
-    
-    iss << s3;
-    iss >> t;
-
+      
+    iss3 >> t;
     CHECK(t == t3);  
     
-    iss << s4;
-    iss >> t;
-
+    iss4 >> t;
     CHECK(t == t4);
     
-    iss << s5;
-    iss >> t5;
-
+    iss5 >> t;
     CHECK(t == t5);
 
-    iss << s6;
-    iss >> t6;
+    iss6 >> t;
     CHECK(t == t6);
+
+    iss7 >> t;
+    CHECK(iss7.fail());
+    
+    iss8 >> t;
+    CHECK(iss8.fail());
+    
+    iss9 >> t;
+    CHECK(iss9.fail());
   }
  
 
@@ -350,9 +438,13 @@ TEST_CASE("Time test others"){
 
   SECTION("is_am test"){
 
-    T::Time t_string {23, 30, 30};
+    T::Time t {23, 30, 30};
+    T::Time t2{12,00,00};
+    T::Time t3{9,34,4};
 
-
+    CHECK(!is_am(t));
+    CHECK(!is_am(t2));
+    CHECK(is_am(t3));
 
 
    

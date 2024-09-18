@@ -114,6 +114,53 @@ namespace T{
         return currTime - timeToAdd;
     }
 
+    Time operator++(Time time, int){
+        if (time.seconds < 59){
+            time.seconds++;
+            return time;
+        }else if(time.minutes < 59){
+            time.minutes++;
+            time.seconds = 0;
+            return time;
+        }else if(time.hours < 23){
+            time.hours++;
+            time.minutes = 0;
+            time.seconds = 0;
+        }else{
+            time.hours = 0;
+            time.minutes = 0;
+            time.seconds = 0;
+        }
+        return time;
+
+
+    }
+    Time& operator++(Time& time){
+        time = time++;
+        return time;
+
+    }
+     Time operator--(Time time, int){
+        if (time.seconds > 1){
+            time.seconds--;
+            return time;
+        }else if(time.minutes > 1){
+            time.minutes--;
+            time.seconds = 59;
+            return time;
+        }else if(time.hours > 00){
+            time.hours--;
+            time.minutes = 0;
+            time.seconds = 0;
+        }else{
+            time.hours = 23;
+            time.minutes = 59;
+            time.seconds = 59;
+        }
+        return time;
+
+
+    }
 
 
 
@@ -122,11 +169,13 @@ namespace T{
     ///////////////////////////////// Compareative operators:
 
     bool T::operator<(Time const& lhs, Time const& rhs){
-
-        if ((lhs.hours < rhs.hours) or (lhs.hours == rhs.hours && (lhs.minutes < rhs.minutes)) or (lhs.minutes == rhs.minutes && (lhs.seconds < rhs.seconds))) {
-            return true;
-        } 
-        return false;
+        
+        
+        return ((lhs.hours < rhs.hours) or (lhs.hours == rhs.hours && (lhs.minutes < rhs.minutes)) or (lhs.minutes == rhs.minutes && (lhs.seconds < rhs.seconds)));
+        // if ((lhs.hours < rhs.hours) or (lhs.hours == rhs.hours && (lhs.minutes < rhs.minutes)) or (lhs.minutes == rhs.minutes && (lhs.seconds < rhs.seconds))) {
+        //     return true;
+        // } 
+        // return false;
 
     }
 
@@ -154,11 +203,12 @@ namespace T{
             << setw(2) << setfill('0') << time.seconds;
         return oss;
     }
+    
     istream & T::operator>>(istream& iss, Time& time){
         char c {};
         iss >> time.hours >> c >> time.minutes >> c >> time.seconds;
         if (not is_valid(time)){
-            cout << "FAILFÖRFAM###########" << endl;
+            //cout << "Fail, setting failbit" << endl;
             iss.setstate(ios_base::failbit);
         }
         return iss;
@@ -166,17 +216,12 @@ namespace T{
 
 
 
-//Is_am()
 
-//Additionoperator
 
-//Subttractionoperator
 
 //-- and ++
 
-//Jämförelseoperatorer i struct
 
-//outstreamoperatorer utanför
 
 
 

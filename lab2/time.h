@@ -20,8 +20,8 @@ struct Time
 };
 
             
-bool is_valid(Time t);
 std::string to_string(Time t, bool format);
+bool is_valid(Time t);
 bool is_am(Time t);
 
 
@@ -31,9 +31,9 @@ Time operator-(Time const& currTime, int timeToAdd);
 Time operator-(int timeToAdd, Time currTime);
 
 
-//Time operator++(Time currTime);
-//Time& operator++(Time currTime); //Prefix?
-//Time operator--(Time currTime);
+Time operator++(Time time, int);
+Time& operator++(Time& time); //Prefix?
+Time operator--(Time currTime, int);
 
 
 
@@ -46,7 +46,7 @@ bool operator==(Time const& lhs, Time const& rhs);
 
 
 ostream & operator<<(ostream& oss, Time const& time);
-istream & operator>>(istream& iss, Time& time);
+istream &  operator>>(istream& iss, Time& time);
 
 }
 #endif
