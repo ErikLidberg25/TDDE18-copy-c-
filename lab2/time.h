@@ -31,9 +31,10 @@ Time operator-(Time const& currTime, int timeToAdd);
 Time operator-(int timeToAdd, Time currTime);
 
 
-Time operator++(Time time, int);
-Time& operator++(Time& time); //Prefix?
-Time operator--(Time currTime, int);
+Time& operator++(Time &time); //Prefix?
+Time operator++(Time &time, int);
+Time& operator--(Time &Time);
+Time operator--(Time &Time, int);
 
 
 

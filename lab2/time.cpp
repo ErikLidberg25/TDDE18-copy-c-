@@ -92,6 +92,15 @@ namespace T{
 
         return currTime + timeToAdd;
     }
+
+
+
+
+
+
+
+
+
     ///////////////////////////////// -operators:
     Time operator-(Time const& currTime, int timeToSubtract){
         Time t {0, 0, 0};
@@ -114,14 +123,24 @@ namespace T{
         return currTime - timeToAdd;
     }
 
-    Time operator++(Time time, int){
-        if (time.seconds < 59){
-            time.seconds++;
-            return time;
+
+
+
+
+
+
+
+
+
+    ///////////////////////////////// ++ operators:
+
+    Time& operator++(Time& time){
+         if (time.seconds < 59){
+            time.seconds++;            
         }else if(time.minutes < 59){
             time.minutes++;
             time.seconds = 0;
-            return time;
+            
         }else if(time.hours < 23){
             time.hours++;
             time.minutes = 0;
@@ -132,15 +151,16 @@ namespace T{
             time.seconds = 0;
         }
         return time;
-
-
     }
-    Time& operator++(Time& time){
-        time = time++;
-        return time;
 
+    Time operator++(Time &time, int){
+        Time t {time};  
+        ++time;
+        return t;
     }
-     Time operator--(Time time, int){
+    
+    ///////////////////////////////// -- operators:
+    Time& operator--(Time &time){
         if (time.seconds > 1){
             time.seconds--;
             return time;
@@ -150,18 +170,23 @@ namespace T{
             return time;
         }else if(time.hours > 00){
             time.hours--;
-            time.minutes = 0;
-            time.seconds = 0;
+            time.minutes = 59;
+            time.seconds = 59;
         }else{
             time.hours = 23;
             time.minutes = 59;
             time.seconds = 59;
         }
         return time;
-
-
     }
 
+
+
+    Time operator--(Time &time, int){
+        Time t {time};  
+        --time;
+        return t;
+    }
 
 
 }
@@ -219,7 +244,7 @@ namespace T{
 
 
 
-//-- and ++
+
 
 
 

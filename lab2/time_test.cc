@@ -49,65 +49,11 @@ TEST_CASE("Arithmetic operators"){
   //   cout << "Test pre: " << ++j << endl;
   //   cout << "Test pre: " << ++j << endl;
 
-
-
-
-  
-  
-  
   // }  
-   SECTION("Time++ test"){
 
-    T::Time t1 {0, 0, 0};
-    T::Time t2 {19, 0, 0};
-    T::Time t3 {10, 1, 22};
-    T::Time t4 {22, 30, 30};
-    T::Time t5 {23, 59, 55};
-    T::Time t6 {22, 58, 59};
-    T::Time t7 {22, 59, 59};
-    T::Time t8 {23, 59, 59};
 
-    T::Time a1 {0, 0, 1};
-    T::Time a2 {19, 0, 1};
-    T::Time a3 {10, 1, 23};
-    T::Time a4 {22, 30, 31};
-    T::Time a5 {23, 59, 56};
-    T::Time a6 {22, 59, 0};
-    T::Time a7 {23, 0, 0};
-    T::Time a8 {0, 0, 0};
 
-    //Check for post-fix behaviour
-    t1++;
-    t2++;
-    t3++;
-    t4++;
-    t5++;
-    t6++;
-    t7++;
-    t8++;
-    //We should only see the value
-    CHECK(!(a1 == t1));
-    CHECK(!(a2 == t2));
-    CHECK(!(a3 == t3));
-    CHECK(!(a4 == t4));
-    CHECK(!(a5 == t5));
-    CHECK(!(a6 == t6));
-    CHECK(!(a7 == t7));
-    CHECK(!(a8 == t8));
-  
-    //Here we can see the function call and the return value
-    CHECK(a1 == t1++);
-    CHECK(a2 == t2++);
-    CHECK(a3 == t3++);
-    CHECK(a4 == t4++);
-    CHECK(a5 == t5++);
-    CHECK(a6 == t6++);
-    CHECK(a7 == t7++);
-    CHECK(a8 == t8++);
-    
 
-    
-  }
   SECTION("Time++ test"){
 
     T::Time t1 {0, 0, 0};
@@ -139,12 +85,105 @@ TEST_CASE("Arithmetic operators"){
     CHECK(a6 == ++t6);
     CHECK(a7 == ++t7);
     CHECK(a8 == ++t8);
+  }
+
+
+
+   SECTION("Time++ test"){
+
+    T::Time t1 {0, 0, 0};
+    T::Time t2 {19, 0, 0};
+    T::Time t3 {10, 1, 22};
+    T::Time t4 {22, 30, 30};
+    T::Time t5 {23, 59, 55};
+    T::Time t6 {22, 58, 59};
+    T::Time t7 {22, 59, 59};
+    T::Time t8 {23, 59, 59};
+
+    T::Time a1 {0, 0, 1};
+    T::Time a2 {19, 0, 1};
+    T::Time a3 {10, 1, 23};
+    T::Time a4 {22, 30, 31};
+    T::Time a5 {23, 59, 56};
+    T::Time a6 {22, 59, 0};
+    T::Time a7 {23, 0, 0};
+    T::Time a8 {0, 0, 0};
+
+    
+    T::Time tb1 {0, 0, 0};
+    T::Time tb2 {19, 0, 0};
+    T::Time tb3 {10, 1, 22};
+    T::Time tb4 {22, 30, 30};
+    T::Time tb5 {23, 59, 55};
+    T::Time tb6 {22, 58, 59};
+    T::Time tb7 {22, 59, 59};
+    T::Time tb8 {23, 59, 59};
+
+
+    //Check for post-fix behaviour, we should only see the value
+    //Here we can see the function call and the return value
+    CHECK((tb1 == t1++));
+    CHECK((a1 == t1));
+
+    CHECK((tb2 == t2++));
+    CHECK((a2 == t2));
+    
+    CHECK((tb3 == t3++));
+    CHECK((a3 == t3));
+    
+    CHECK((tb4 == t4++));
+    CHECK((a4 == t4));
+    
+    CHECK((tb5 == t5++));
+    CHECK((a5 == t5));
+    
+    CHECK((tb6 == t6++));
+    CHECK((a6 == t6));
+
+    CHECK((tb7 == t7++));
+    CHECK((a7 == t7));
+
+    CHECK((tb8 == t8++));
+    CHECK((a8 == t8));
+    
+  }
+ 
+SECTION("--Time test"){
+
+    T::Time t1 {0, 0, 0};
+    T::Time t2 {19, 0, 0};
+    T::Time t3 {10, 1, 22};
+    T::Time t4 {22, 30, 30};
+    T::Time t5 {23, 59, 55};
+    T::Time t6 {22, 58, 59};
+    T::Time t7 {23, 0, 0};
+    T::Time t8 {0, 0, 0};
+
+    T::Time a1 {23, 59, 59};
+    T::Time a2 {18, 59, 59};
+    T::Time a3 {10, 1, 21};
+    T::Time a4 {22, 30, 29};
+    T::Time a5 {23, 59, 54};
+    T::Time a6 {22, 58, 58};
+    T::Time a7 {22, 59, 59};
+    T::Time a8 {23, 59, 59};
+    
+
+
+  
+
+    CHECK(a1 == --t1);
+    CHECK(a2 == --t2);
+    CHECK(a3 == --t3);
+    CHECK(a4 == --t4);
+    CHECK(a5 == --t5);
+    CHECK(a6 == --t6);
+    CHECK(a7 == --t7);
+    CHECK(a8 == --t8);
     
 
     
   }
- 
-
 }
 
 TEST_CASE("Stream operators"){
@@ -158,6 +197,12 @@ TEST_CASE("Stream operators"){
     string s5 = "23:59:55";
     string s6 = "02:01:00";
 
+    istringstream iss1(s1);
+    istringstream iss2(s2);
+    istringstream iss3(s3);
+    istringstream iss4(s4);
+    istringstream iss5(s5);
+    istringstream iss6(s6);
 
     T::Time t1 {0, 0, 0};
     T::Time t2 {19, 0, 0};
@@ -166,47 +211,40 @@ TEST_CASE("Stream operators"){
     T::Time t5 {23, 59, 55};
     T::Time t6 {02, 01, 0};
     
-   
-
-    
     oss.str("");
     oss.clear();
     oss << t1;
- 
     CHECK(strcmp((oss.str()).c_str(), s1.c_str()) == 0);
     
     oss.clear();
     oss.str("");  
     oss<<t2;
-    
     CHECK(strcmp((oss.str()).c_str(), s2.c_str()) == 0);
 
     oss.str("");
     oss.clear();
     oss<<t3;
-
     CHECK(strcmp((oss.str()).c_str(), s3.c_str()) == 0);
     
     oss.str("");
     oss.clear();
     oss<<t4;
-
     CHECK(strcmp((oss.str()).c_str(), s4.c_str()) == 0);
     
     oss.str("");
     oss.clear();
     oss<<t5;
-
     CHECK(strcmp((oss.str()).c_str(), s5.c_str()) == 0);
     
     oss.str("");
     oss.clear();
     oss<<t6;
-
     CHECK(strcmp((oss.str()).c_str(), s6.c_str()) == 0);
   }
-SECTION(">> test"){
 
+
+  
+SECTION(">> test"){
 
     string s1 = "00:00:00";
     string s2 = "19:00:00";
@@ -228,15 +266,6 @@ SECTION(">> test"){
     istringstream iss7(s7);
     istringstream iss8(s8);
     istringstream iss9(s9);
-
-
-
-
-
-    //iss.fail() visar om fail-flagga är satt
-    //.clear för reset flags
-    //.ignore() rensa buffert
-
 
     T::Time t{5, 0, 0};
 
@@ -274,9 +303,9 @@ SECTION(">> test"){
     iss9 >> t;
     CHECK(iss9.fail());
   }
- 
-
 }
+
+
 TEST_CASE("Comparetive operators"){
    SECTION("< test"){
 
@@ -386,7 +415,6 @@ TEST_CASE("Comparetive operators"){
     T::Time t5{22,30,30};
     T::Time t6{22,30,30};
 
-
     //Equal check
     CHECK((t1 == t1));
 
@@ -427,6 +455,7 @@ TEST_CASE("Time test others"){
 
     T::Time t_string {23, 30, 30};
     T::Time t_string2{11, 30, 12};
+
     const char* s = "23:30:30";
     const char* s2 = "11:30:30 [pm]";
     const char* s3 = "11:30:12 [am]";
@@ -445,9 +474,6 @@ TEST_CASE("Time test others"){
     CHECK(!is_am(t));
     CHECK(!is_am(t2));
     CHECK(is_am(t3));
-
-
-   
   }
    
 }
