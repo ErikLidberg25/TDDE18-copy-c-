@@ -3,27 +3,13 @@
 #include <cmath>
 using namespace std;
 
-// TODO: Complementary work: When checking for errors in input, only
-// check the condition once per prompt.
 //
-// TODO: Complementary work: Include headers that you use,
-// do NOT include headers you do NOT use.
+// TODO: Complementary work: Your code should not generate warnings when
+// compiling with the -Wall -Wextra -Wpedantic flags.using namespace std;
+
 //
-// TODO: Complementary work: Having a stride of 0.01 gives an error.
-// Hint: What data types are you comparing?
-//
-// TODO: Complementary work: Initialize variables with {} not =, including
-// counters in for-loops
-//
-// TODO: Complementary work: Use consistent indentation
-//
-// TODO: Complementary work: Have spaces between operators to
-// increase the codes readability
-//
-// TODO: Complementary work: Keep your lines shorter than 100 characters.
-// Hint: You can break a cout statement like this:
-// cout << …
-//      << .
+// Comment: Instead of using a intStride, you could've just forced the 0.01
+// into a float by appending an 'f', i.e "0.01f"
 //
 
 int main() {
@@ -31,11 +17,9 @@ int main() {
     float firstPrice{};
     float lastPrice{};
     float stride{};
-    int intStride{};
     float taxPercent{};
 
     int runs{};
-    int i{};
     
     cout << "INPUT PART \n" << "==========" << endl;
     
@@ -63,9 +47,9 @@ int main() {
     while (true){
         cout << "Enter stride     : " ;
         cin >> stride;
-        intStride = stride*100; //Handling the 0.001 case, integer better than float in this case
+       
         cin.ignore(1000, '\n');
-        if (((intStride) >= 1)){
+        if (((stride) >= 0.001f)){
             break;
         }
         cout << "ERROR: Stride must be at least 0.01" << endl;
