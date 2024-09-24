@@ -7,7 +7,7 @@
 #include <iostream>
 using namespace T;
 
-TEST_CASE("Arithmetic operators"){
+TEST_CASE("Arithmetic operators"){ //Titta på fler fall osv
   SECTION("+ test"){
     //Constants to help make times
     int const& hour = 60*60;
@@ -27,69 +27,22 @@ TEST_CASE("Arithmetic operators"){
     T::Time t3 = t + (hour*5+minutes*50+seconds*47);
     T::Time t4 = t + (hour*25+minutes*50+seconds*47);
     T::Time t5 = t + (86400);
+    T::Time t6 = t - (86400);
 
     CHECK(strcmp(T::to_string(t2, false).c_str(), s.c_str()) == 0);
     CHECK(strcmp(T::to_string(t3, false).c_str(), s2.c_str()) == 0);
     CHECK(strcmp(T::to_string(t4, false).c_str(), s3.c_str()) == 0);
     CHECK(strcmp(T::to_string(t5, false).c_str(), s5.c_str()) == 0);
+    CHECK((t == t6));
+
     
   }
-  // SECTION("Time++ test"){
-  //   int j {0};
-  //   int i {0};
-  //   j = i++;
-  //   cout << "Test post: " << i++ << endl;
-  //   cout << "Test post: " << j++ << endl;
-  //   cout << "Test post: " << j++ << endl;
-  //   i = 0;
-  //   j = 0;
 
-  //   j = ++i;
-  //   cout << "Test pre: " << ++i << endl;
-  //   cout << "Test pre: " << ++j << endl;
-  //   cout << "Test pre: " << ++j << endl;
-
-  // }  
 
 
 
 
   SECTION("Time++ test"){
-
-    T::Time t1 {0, 0, 0};
-    T::Time t2 {19, 0, 0};
-    T::Time t3 {10, 1, 22};
-    T::Time t4 {22, 30, 30};
-    T::Time t5 {23, 59, 55};
-    T::Time t6 {22, 58, 59};
-    T::Time t7 {22, 59, 59};
-    T::Time t8 {23, 59, 59};
-
-    T::Time a1 {0, 0, 1};
-    T::Time a2 {19, 0, 1};
-    T::Time a3 {10, 1, 23};
-    T::Time a4 {22, 30, 31};
-    T::Time a5 {23, 59, 56};
-    T::Time a6 {22, 59, 0};
-    T::Time a7 {23, 0, 0};
-    T::Time a8 {0, 0, 0};
-
-
-  
-
-    CHECK(a1 == ++t1);
-    CHECK(a2 == ++t2);
-    CHECK(a3 == ++t3);
-    CHECK(a4 == ++t4);
-    CHECK(a5 == ++t5);
-    CHECK(a6 == ++t6);
-    CHECK(a7 == ++t7);
-    CHECK(a8 == ++t8);
-  }
-
-
-
-   SECTION("Time++ test"){
 
     T::Time t1 {0, 0, 0};
     T::Time t2 {19, 0, 0};
@@ -244,7 +197,7 @@ TEST_CASE("Stream operators"){
 
 
   
-SECTION(">> test"){
+SECTION(">> test"){//Kanske behöver fall som är 24:60:60 i delar...
 
     string s1 = "00:00:00";
     string s2 = "19:00:00";
@@ -306,7 +259,7 @@ SECTION(">> test"){
 }
 
 
-TEST_CASE("Comparetive operators"){
+TEST_CASE("Comparetive operators"){//00:00:00 fall?
    SECTION("< test"){
 
     T::Time t1{22,30,30};
@@ -315,11 +268,14 @@ TEST_CASE("Comparetive operators"){
     T::Time t4{22,30,40};
     T::Time t5{22,30,30};
     T::Time t6{22,30,30};
+    T::Time t0{0,0,0};
+    T::Time tMAX{23,59,59};
 
     //Less then check
     CHECK(t1 < t2);
     CHECK(t1 < t3);
     CHECK(t1 < t4);
+    CHECK(t0 < tMAX);
 
     //Not less then check
     CHECK(!(t2 < t1));
@@ -330,7 +286,7 @@ TEST_CASE("Comparetive operators"){
     CHECK(!(t1 < t1));
   
   }
-   SECTION("> test"){
+   SECTION("> test"){//00:00:00 fall?
 
     T::Time t1{22,30,30};
     T::Time t2{23,30,30};
@@ -438,7 +394,7 @@ TEST_CASE("Comparetive operators"){
 TEST_CASE("Time test others"){
 
 
-  SECTION("is_valid test"){
+  SECTION("is_valid test"){//00:00:00 fall
 
   Time t1(23, 30, 30);
   Time th(24, 30, 30);
@@ -465,7 +421,7 @@ TEST_CASE("Time test others"){
     CHECK(strcmp(to_string(t_string2, true).c_str(), s3) == 0);
   }
 
-  SECTION("is_am test"){
+  SECTION("is_am test"){//Detta bör vara fine?
 
     T::Time t {23, 30, 30};
     T::Time t2{12,00,00};

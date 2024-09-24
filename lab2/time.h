@@ -26,9 +26,10 @@ bool is_am(Time t);
 
 
 Time operator+(Time currTime, int timeToAdd);
-Time operator+(int timeToAdd, Time currTime);
+Time operator+(int timeToAdd, Time currTime); //Maybe makes no sense?
 Time operator-(Time const& currTime, int timeToAdd);
-Time operator-(int timeToAdd, Time currTime);
+
+//Time operator-(int timeToAdd, Time currTime); Makes no sense
 
 
 Time& operator++(Time &time); //Prefix?

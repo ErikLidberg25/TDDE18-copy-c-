@@ -33,7 +33,7 @@ namespace T{
     string to_string(Time t, bool format) {
         // Determine AM/PM and convert 24-hour format to 12-hour format
         std::ostringstream oss;
-        string period = "";        
+        string period{""};        
         int displayHours = t.hours;
 
         if (format)
@@ -73,6 +73,7 @@ namespace T{
     }
     ///////////////////////////////// +operators:
     Time operator+(Time currTime, int timeToAdd){
+
         if (timeToAdd < 0){
             return currTime - timeToAdd;
         }
@@ -104,6 +105,7 @@ namespace T{
     ///////////////////////////////// -operators:
     Time operator-(Time const& currTime, int timeToSubtract){
         Time t {0, 0, 0};
+        int timeLeft{};
         if (timeToSubtract < 0){
             return currTime + timeToSubtract;
         }
@@ -118,10 +120,7 @@ namespace T{
 
         return t;
     }
-    Time operator-(int timeToAdd, Time& currTime){
-
-        return currTime - timeToAdd;
-    }
+    
 
 
 
