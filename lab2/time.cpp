@@ -75,7 +75,7 @@ namespace T{
     Time operator+(Time currTime, int timeToAdd){
 
         if (timeToAdd < 0){
-            return currTime - timeToAdd;
+            return currTime - -timeToAdd;
         }
         if ((currTime.seconds + timeToAdd) < 60){ //To avoid unecessary operations later
             currTime.seconds = currTime.seconds + timeToAdd;
@@ -110,7 +110,7 @@ namespace T{
             return currTime + timeToSubtract;
         }
 
-        int timeLeft = (currTime.hours*60*60 + currTime.minutes*60 + currTime.seconds) - timeToSubtract;
+        timeLeft = (currTime.hours*60*60 + currTime.minutes*60 + currTime.seconds) - timeToSubtract;
        
         timeLeft = timeLeft%86400;
         if (timeLeft < 0){

@@ -16,24 +16,79 @@ TEST_CASE("Arithmetic operators"){ //Titta på fler fall osv
 
     //String examples
     string s = "00:00:05";
+    T::Time a1{0,0,5};
     string s2 = "05:50:47";
+    T::Time a2{05,50,47};
     string s3 = "01:50:47";
+    T::Time a3{01,50,47};
     string s5 = "00:00:00";
+    T::Time a5{0,0,0};
+    T::Time a6 {14,0,0};
+
+    //addera + -36 000
+
+    T::Time t {0, 0, 0};
+    
+    
+    
+    T::Time t2 = t + 5;
+    T::Time t3 = t + (hour*5+minutes*50+seconds*47);
+    T::Time t4 = t + (hour*25+minutes*50+seconds*47);
+    T::Time t5 = t + (86400);
+    T::Time t6 = t + -86400;
+    T::Time t7 = t + -36000;
+
+    CHECK(strcmp(T::to_string(t2, false).c_str(), s.c_str()) == 0);
+    CHECK(t2 == a1);
+    CHECK(strcmp(T::to_string(t3, false).c_str(), s2.c_str()) == 0);
+    CHECK(t3 == a2);
+    CHECK(strcmp(T::to_string(t4, false).c_str(), s3.c_str()) == 0);
+    CHECK(t4 == a3);
+    CHECK(strcmp(T::to_string(t5, false).c_str(), s5.c_str()) == 0);
+    CHECK(t5 == a5);
+
+    CHECK((t == t6));
+    CHECK(t7 == a6);
+
+    
+  }
+
+  SECTION("- test"){
+    //Constants to help make times
+    int const& hour = 60*60;
+    int const& minutes = 60;
+    int const& seconds = 1;
+
+    //String examples
+
   
     //addera + -36 000
 
     T::Time t {0, 0, 0};
-    T::Time t2 = t+5;
-    T::Time t3 = t + (hour*5+minutes*50+seconds*47);
-    T::Time t4 = t + (hour*25+minutes*50+seconds*47);
-    T::Time t5 = t + (86400);
-    T::Time t6 = t - (86400);
+    T::Time ta {12, 0, 0};
 
-    CHECK(strcmp(T::to_string(t2, false).c_str(), s.c_str()) == 0);
-    CHECK(strcmp(T::to_string(t3, false).c_str(), s2.c_str()) == 0);
-    CHECK(strcmp(T::to_string(t4, false).c_str(), s3.c_str()) == 0);
-    CHECK(strcmp(T::to_string(t5, false).c_str(), s5.c_str()) == 0);
-    CHECK((t == t6));
+    T::Time a1 {23,59,55};
+    T::Time a2 {18,9,13};
+    T::Time a3 {14,0,0};
+    T::Time a4 {22,9,13};
+    T::Time a5 {0,0,0};
+    T::Time a6 {14,0,0};
+    
+    
+    T::Time t2 = t - 5;
+    T::Time t3 = t - (hour*5+minutes*50+seconds*47);
+    T::Time t4 = t - (hour*25+minutes*50+seconds*47);
+    T::Time t5 = t - (86400);
+    T::Time t6 = t - -86400;
+    T::Time t7 = t - -36000;
+ 
+    
+    CHECK(t2 == a1);
+    CHECK(t3 == a2);
+    CHECK(t4 == a4);
+    CHECK(t5 == t5);
+    CHECK(t6 == a5);
+    CHECK(t7 == a6);
 
     
   }
@@ -208,6 +263,8 @@ SECTION(">> test"){//Kanske behöver fall som är 24:60:60 i delar...
     string s7 = "56:42:00";
     string s8 = "00:98:00";
     string s9 = "00:00:60";
+    string s10 = "24:00:00";
+    string s11 = "23:60:59";
 
 
     istringstream iss1(s1);
@@ -219,6 +276,8 @@ SECTION(">> test"){//Kanske behöver fall som är 24:60:60 i delar...
     istringstream iss7(s7);
     istringstream iss8(s8);
     istringstream iss9(s9);
+    istringstream iss10(s10);
+    istringstream iss11(s11);
 
     T::Time t{5, 0, 0};
 
@@ -255,11 +314,16 @@ SECTION(">> test"){//Kanske behöver fall som är 24:60:60 i delar...
     
     iss9 >> t;
     CHECK(iss9.fail());
+    iss10 >> t;
+    CHECK(iss10.fail());
+    iss11 >> t;
+    CHECK(iss11.fail());
+
   }
 }
 
 
-TEST_CASE("Comparetive operators"){//00:00:00 fall?
+TEST_CASE("Comparetive operators"){
    SECTION("< test"){
 
     T::Time t1{22,30,30};
@@ -286,7 +350,7 @@ TEST_CASE("Comparetive operators"){//00:00:00 fall?
     CHECK(!(t1 < t1));
   
   }
-   SECTION("> test"){//00:00:00 fall?
+   SECTION("> test"){
 
     T::Time t1{22,30,30};
     T::Time t2{23,30,30};
@@ -394,7 +458,7 @@ TEST_CASE("Comparetive operators"){//00:00:00 fall?
 TEST_CASE("Time test others"){
 
 
-  SECTION("is_valid test"){//00:00:00 fall
+  SECTION("is_valid test"){
 
   Time t1(23, 30, 30);
   Time th(24, 30, 30);
@@ -409,19 +473,26 @@ TEST_CASE("Time test others"){
 
   SECTION("to_string test"){
 
-    T::Time t_string {23, 30, 30};
+    T::Time t_string1 {23, 30, 30};
     T::Time t_string2{11, 30, 12};
+    T::Time t_string3{0, 0, 0};
+    T::Time t_string4{12, 0, 0};
+    T::Time t_string5{0, 0, 1};
 
-    const char* s = "23:30:30";
+    const char* s1 = "23:30:30";
     const char* s2 = "11:30:30 [pm]";
-    const char* s3 = "11:30:12 [am]";
+    const char* s3 = "12:00:00 [am]";
+    const char* s4 = "12:00:00 [pm]";
+    const char* s5 = "12:00:01 [am]";
     
-    CHECK(strcmp(to_string(t_string, false).c_str(), s) == 0);
-    CHECK(strcmp(to_string(t_string, true).c_str(), s2) == 0);
-    CHECK(strcmp(to_string(t_string2, true).c_str(), s3) == 0);
+    CHECK(strcmp(to_string(t_string1, false).c_str(), s1) == 0);
+    CHECK(strcmp(to_string(t_string1, true).c_str(), s2) == 0);
+    CHECK(strcmp(to_string(t_string3, true).c_str(), s3) == 0);
+    CHECK(strcmp(to_string(t_string4, true).c_str(), s4) == 0);
+    CHECK(strcmp(to_string(t_string5, true).c_str(), s5) == 0);
   }
 
-  SECTION("is_am test"){//Detta bör vara fine?
+  SECTION("is_am test"){
 
     T::Time t {23, 30, 30};
     T::Time t2{12,00,00};
