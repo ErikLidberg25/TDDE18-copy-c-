@@ -14,40 +14,53 @@ TEST_CASE("Arithmetic operators"){ //Titta på fler fall osv
     int const& minutes = 60;
     int const& seconds = 1;
 
-    //String examples
-    string s = "00:00:05";
-    T::Time a1{0,0,5};
-    string s2 = "05:50:47";
-    T::Time a2{05,50,47};
-    string s3 = "01:50:47";
-    T::Time a3{01,50,47};
-    string s5 = "00:00:00";
-    T::Time a5{0,0,0};
-    T::Time a6 {14,0,0};
-
-    //addera + -36 000
-
     T::Time t {0, 0, 0};
-    
-    
-    
-    T::Time t2 = t + 5;
-    T::Time t3 = t + (hour*5+minutes*50+seconds*47);
-    T::Time t4 = t + (hour*25+minutes*50+seconds*47);
-    T::Time t5 = t + (86400);
-    T::Time t6 = t + -86400;
-    T::Time t7 = t + -36000;
+    T::Time t2;
+    T::Time t3;
+    T::Time t4;
+    T::Time t5;
+    T::Time t6;
+    T::Time t7;
 
-    CHECK(strcmp(T::to_string(t2, false).c_str(), s.c_str()) == 0);
+    string s {};
+    string s2 {};
+    string s3 {};
+    string s5 {};
+
+    T::Time a1{0, 0, 5};
+    T::Time a2{05, 50, 47};
+    T::Time a3{01, 50, 47};
+    T::Time a5{0, 0, 0};
+    T::Time a6 {14, 0, 0};
+ 
+
+    //String examples
+    s = "00:00:05";
+    s2 = "05:50:47";
+    s3 = "01:50:47";
+    s5 = "00:00:00";
+    
+
+ 
+
+    
+    
+    t2 = t + 5;
+    t3 = t + (hour*5+minutes*50+seconds*47);
+    t4 = t + (hour*25+minutes*50+seconds*47);
+    t5 = t + (86400);
+    t6 = t + -86400;
+    t7 = t + -36000;
+
+ 
     CHECK(t2 == a1);
-    CHECK(strcmp(T::to_string(t3, false).c_str(), s2.c_str()) == 0);
-    CHECK(t3 == a2);
-    CHECK(strcmp(T::to_string(t4, false).c_str(), s3.c_str()) == 0);
-    CHECK(t4 == a3);
-    CHECK(strcmp(T::to_string(t5, false).c_str(), s5.c_str()) == 0);
-    CHECK(t5 == a5);
 
-    CHECK((t == t6));
+    CHECK(t3 == a2);
+   
+    CHECK(t4 == a3);
+
+    CHECK(t5 == a5);
+    CHECK(t == t6);
     CHECK(t7 == a6);
 
     
@@ -67,20 +80,27 @@ TEST_CASE("Arithmetic operators"){ //Titta på fler fall osv
     T::Time t {0, 0, 0};
     T::Time ta {12, 0, 0};
 
+    T::Time t2;
+    T::Time t3;
+    T::Time t4;
+    T::Time t5;
+    T::Time t6;
+    T::Time t7;
+
     T::Time a1 {23,59,55};
     T::Time a2 {18,9,13};
     T::Time a3 {14,0,0};
     T::Time a4 {22,9,13};
     T::Time a5 {0,0,0};
     T::Time a6 {14,0,0};
+
     
-    
-    T::Time t2 = t - 5;
-    T::Time t3 = t - (hour*5+minutes*50+seconds*47);
-    T::Time t4 = t - (hour*25+minutes*50+seconds*47);
-    T::Time t5 = t - (86400);
-    T::Time t6 = t - -86400;
-    T::Time t7 = t - -36000;
+    t2 = t - 5;
+    t3 = t - (hour*5+minutes*50+seconds*47);
+    t4 = t - (hour*25+minutes*50+seconds*47);
+    t5 = t - (86400);
+    t6 = t - -86400;
+    t7 = t - -36000;
  
     
     CHECK(t2 == a1);
@@ -205,12 +225,7 @@ TEST_CASE("Stream operators"){
     string s5 = "23:59:55";
     string s6 = "02:01:00";
 
-    istringstream iss1(s1);
-    istringstream iss2(s2);
-    istringstream iss3(s3);
-    istringstream iss4(s4);
-    istringstream iss5(s5);
-    istringstream iss6(s6);
+   
 
     T::Time t1 {0, 0, 0};
     T::Time t2 {19, 0, 0};
@@ -222,32 +237,32 @@ TEST_CASE("Stream operators"){
     oss.str("");
     oss.clear();
     oss << t1;
-    CHECK(strcmp((oss.str()).c_str(), s1.c_str()) == 0);
+    CHECK(oss.str() == s1);
     
     oss.clear();
     oss.str("");  
     oss<<t2;
-    CHECK(strcmp((oss.str()).c_str(), s2.c_str()) == 0);
+    CHECK(oss.str() == s2);
 
     oss.str("");
     oss.clear();
     oss<<t3;
-    CHECK(strcmp((oss.str()).c_str(), s3.c_str()) == 0);
+    CHECK(oss.str() == s3);
     
     oss.str("");
     oss.clear();
     oss<<t4;
-    CHECK(strcmp((oss.str()).c_str(), s4.c_str()) == 0);
+    CHECK(oss.str() == s4);
     
     oss.str("");
     oss.clear();
     oss<<t5;
-    CHECK(strcmp((oss.str()).c_str(), s5.c_str()) == 0);
+    CHECK(oss.str() == s5);
     
     oss.str("");
     oss.clear();
     oss<<t6;
-    CHECK(strcmp((oss.str()).c_str(), s6.c_str()) == 0);
+    CHECK(oss.str() == s6);
   }
 
 
@@ -314,8 +329,10 @@ SECTION(">> test"){//Kanske behöver fall som är 24:60:60 i delar...
     
     iss9 >> t;
     CHECK(iss9.fail());
+
     iss10 >> t;
     CHECK(iss10.fail());
+    
     iss11 >> t;
     CHECK(iss11.fail());
 
@@ -326,14 +343,14 @@ SECTION(">> test"){//Kanske behöver fall som är 24:60:60 i delar...
 TEST_CASE("Comparetive operators"){
    SECTION("< test"){
 
-    T::Time t1{22,30,30};
-    T::Time t2{23,30,30};
-    T::Time t3{22,40,30};
-    T::Time t4{22,30,40};
-    T::Time t5{22,30,30};
-    T::Time t6{22,30,30};
-    T::Time t0{0,0,0};
-    T::Time tMAX{23,59,59};
+    T::Time t1{22, 30, 30};
+    T::Time t2{23, 30, 30};
+    T::Time t3{22, 40, 30};
+    T::Time t4{22, 30, 40};
+    T::Time t5{22, 30, 30};
+    T::Time t6{22, 30, 30};
+    T::Time t0{0, 0, 0};
+    T::Time tMAX{23, 59, 59};
 
     //Less then check
     CHECK(t1 < t2);
@@ -352,12 +369,12 @@ TEST_CASE("Comparetive operators"){
   }
    SECTION("> test"){
 
-    T::Time t1{22,30,30};
-    T::Time t2{23,30,30};
-    T::Time t3{22,40,30};
-    T::Time t4{22,30,40};
-    T::Time t5{22,30,30};
-    T::Time t6{22,30,30};
+    T::Time t1{22, 30, 30};
+    T::Time t2{23, 30, 30};
+    T::Time t3{22, 40, 30};
+    T::Time t4{22, 30, 40};
+    T::Time t5{22, 30, 30};
+    T::Time t6{22, 30, 30};
 
 
     //Bigger than check
@@ -460,10 +477,10 @@ TEST_CASE("Time test others"){
 
   SECTION("is_valid test"){
 
-  Time t1(23, 30, 30);
-  Time th(24, 30, 30);
-  Time tm(23, 75, 30);
-  Time ts(23, 30, 70);
+  Time t1{23, 30, 30};
+  Time th{24, 30, 30};
+  Time tm{23, 75, 30};
+  Time ts{23, 30, 70};
 
   CHECK(is_valid(t1));
   CHECK(!is_valid(th));
@@ -479,17 +496,25 @@ TEST_CASE("Time test others"){
     T::Time t_string4{12, 0, 0};
     T::Time t_string5{0, 0, 1};
 
-    const char* s1 = "23:30:30";
-    const char* s2 = "11:30:30 [pm]";
-    const char* s3 = "12:00:00 [am]";
-    const char* s4 = "12:00:00 [pm]";
-    const char* s5 = "12:00:01 [am]";
+    string s1{};
+    string s2{};
+    string s3{};
+    string s4{};
+    string s5{};
     
-    CHECK(strcmp(to_string(t_string1, false).c_str(), s1) == 0);
-    CHECK(strcmp(to_string(t_string1, true).c_str(), s2) == 0);
-    CHECK(strcmp(to_string(t_string3, true).c_str(), s3) == 0);
-    CHECK(strcmp(to_string(t_string4, true).c_str(), s4) == 0);
-    CHECK(strcmp(to_string(t_string5, true).c_str(), s5) == 0);
+
+
+    s1 = "23:30:30";
+    s2 = "11:30:30 [pm]";
+    s3 = "12:00:00 [am]";
+    s4 = "12:00:00 [pm]";
+    s5 = "12:00:01 [am]";
+    
+    CHECK(to_string(t_string1, false) == s1);
+    CHECK(to_string(t_string1, true) == s2);
+    CHECK(to_string(t_string3, true) == s3);
+    CHECK(to_string(t_string4, true) == s4);
+    CHECK(to_string(t_string5, true) == s5);
   }
 
   SECTION("is_am test"){

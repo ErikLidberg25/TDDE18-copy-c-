@@ -11,11 +11,11 @@ namespace T{
 struct Time
 {   
     
-    int hours;
-    int minutes;
-    int seconds;
-    Time(int arghours, int argminutes, int argseconds); 
-    Time(Time const& other);
+    int hours{};
+    int minutes{};
+    int seconds{};
+    //Time(int arghours, int argminutes, int argseconds); 
+    //Time(Time const& other);
 
 };
 

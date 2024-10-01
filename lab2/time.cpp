@@ -5,10 +5,10 @@
 //Constructor
 namespace T{
     //Constructors... Unecessary but fun 
-    Time::Time(int arghours, int argminutes, int argseconds) : hours(arghours), minutes(argminutes), seconds(argseconds){} 
-    Time::Time(Time const& other)  : Time(other.hours, other.minutes, other.seconds){
+    //Time::Time(int arghours, int argminutes, int argseconds) : hours(arghours), minutes(argminutes), seconds(argseconds){} 
+    //Time::Time(Time const& other)  : Time(other.hours, other.minutes, other.seconds){};
 
-    };
+    
     //////////////////////////////////////////////////////////////////// Boolean expressions:
 
     /////////////////////// is_valid checks if all times seems fine
@@ -26,9 +26,6 @@ namespace T{
     bool is_am(Time t){
         return (t.hours < 12);
     }
-
-
-
 
     string to_string(Time t, bool format) {
         // Determine AM/PM and convert 24-hour format to 12-hour format
@@ -52,16 +49,9 @@ namespace T{
     }
 
 
-
-  
-
-
-
-
-
     //////////////////////////////////////////////////////////////////// operators:
 
-    /////////////////////////////////////////// Helpers
+    /////////////////////////////////////////// Helper for + operator
 
     void time_converter(int& currTime, int& timeToAdd, int mod){
         
@@ -94,14 +84,6 @@ namespace T{
         return currTime + timeToAdd;
     }
 
-
-
-
-
-
-
-
-
     ///////////////////////////////// -operators:
     Time operator-(Time const& currTime, int timeToSubtract){
         Time t {0, 0, 0};
@@ -121,16 +103,6 @@ namespace T{
         return t;
     }
     
-
-
-
-
-
-
-
-
-
-
     ///////////////////////////////// ++ operators:
 
     Time& operator++(Time& time){
@@ -196,11 +168,6 @@ namespace T{
         
         
         return ((lhs.hours < rhs.hours) or (lhs.hours == rhs.hours && (lhs.minutes < rhs.minutes)) or (lhs.minutes == rhs.minutes && (lhs.seconds < rhs.seconds)));
-        // if ((lhs.hours < rhs.hours) or (lhs.hours == rhs.hours && (lhs.minutes < rhs.minutes)) or (lhs.minutes == rhs.minutes && (lhs.seconds < rhs.seconds))) {
-        //     return true;
-        // } 
-        // return false;
-
     }
 
     bool T::operator>=(Time const& lhs, Time const& rhs){
@@ -219,12 +186,10 @@ namespace T{
         return !(lhs < rhs) && !(lhs > rhs);
     }
 
-
-
     ostream & T::operator<<(ostream& oss, Time const& time){
         oss << setw(2) << setfill('0') << time.hours << ':' 
-            << setw(2) << setfill('0') << time.minutes << ':' 
-            << setw(2) << setfill('0') << time.seconds;
+            << setw(2) << time.minutes << ':' 
+            << setw(2) << time.seconds;
         return oss;
     }
     
