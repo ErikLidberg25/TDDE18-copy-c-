@@ -17,16 +17,28 @@
 #include "list.h"
 
 #include <random>
-using namespace LL;
+
 //=======================================================================
 // Test cases
 //=======================================================================
 
 TEST_CASE( "Create an empty list" ) {
-  LinkedList l{NULL};
+  LinkedList l{nullptr};
+  
 
   REQUIRE( l.is_empty() == true );
   REQUIRE( l.size() == 0 );
+  l.insert(1);
+  l.insert(3);
+  l.insert(3);
+  l.insert(2);
+  l.insert(-7);
+
+  l.remove(3);
+  l.remove(3);
+
+  //cout << l.print();
+  l.print();
 }
 
 // It is your job to create new test cases and fully test your Sorted_List class

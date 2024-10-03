@@ -1,5 +1,3 @@
-using namespace std;
-
 #ifndef list_h
 #define list_h
 
@@ -11,16 +9,15 @@ private:
     {
         int value;
         Node *next;
-
     };
     Node *head;
-
-    void insertFirst(int value, Node *Next);
+    int listSize{0};
+    void insertAction(Node *, Node *);
 
 public:
     // Constructor, Destructor
     LinkedList(Node *headPtr);
-    ~LinkedList();
+    //~LinkedList();
 
     // Copy and Move Semantics
     LinkedList(const LinkedList &other);
@@ -29,12 +26,13 @@ public:
     LinkedList &operator=(LinkedList &&other) noexcept;
 
     // Public functions to manipulate the list
-    
+
     void insert(int value);
     void remove(int value);
     void print() const;
     int at(int index) const;
-    bool isEmpty() const;
+    int size() const;
+    bool is_empty() const;
 };
 
 #endif
