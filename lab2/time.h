@@ -1,7 +1,6 @@
-using namespace std;
-#include <iomanip>  // for std::setw and std::setfill
+// TODO: Complementary work: Do not open namespaces in header files  
+// (using namespace). 
 #include <sstream>  // for std::ostringstream
-#include <iostream>
 #include <string>
 
 #ifndef time_h
@@ -47,8 +46,8 @@ bool operator==(Time const& lhs, Time const& rhs);
 
 
 
-ostream & operator<<(ostream& oss, Time const& time);
-istream &  operator>>(istream& iss, Time& time);
+std::ostream & operator<<(std::ostream& oss, Time const& time);
+std::istream &  operator>>(std::istream& iss, Time& time);
 
 }
 #endif

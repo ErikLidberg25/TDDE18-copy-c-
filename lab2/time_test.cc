@@ -1,11 +1,10 @@
 #include "catch.hpp"
 #include "time.h"
-#include <string>
-#include <cstring>
-#include <iomanip>  // for std::setw and std::setfill
-#include <sstream>  // for std::ostringstream
-#include <iostream>
+
+using namespace std;
 using namespace T;
+
+// TODO: Comment: You have a lot of unused includes
 
 TEST_CASE("Arithmetic operators"){ //Titta på fler fall osv
   SECTION("+ test"){

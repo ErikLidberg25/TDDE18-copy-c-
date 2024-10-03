@@ -1,12 +1,16 @@
 #include "time.h"
+#include <iomanip>  // for std::setw and std::setfill
 
-
+// TODO: Complementary work: Don't repeat sticky IO manipulators.  
+// Every manipulator (except setw) will "stick" until a different 
+// manipulator overrides it, so it is unnecessary to repeat them. 
 
 //Constructor
 namespace T{
     //Constructors... Unecessary but fun 
     //Time::Time(int arghours, int argminutes, int argseconds) : hours(arghours), minutes(argminutes), seconds(argseconds){} 
     //Time::Time(Time const& other)  : Time(other.hours, other.minutes, other.seconds){};
+    
 
     
     //////////////////////////////////////////////////////////////////// Boolean expressions:
@@ -27,10 +31,10 @@ namespace T{
         return (t.hours < 12);
     }
 
-    string to_string(Time t, bool format) {
+    std::string to_string(Time t, bool format) {
         // Determine AM/PM and convert 24-hour format to 12-hour format
         std::ostringstream oss;
-        string period{""};        
+        std::string period{""};        
         int displayHours = t.hours;
 
         if (format)
@@ -41,9 +45,9 @@ namespace T{
 
         }
         // Use a stringstream to format the string with zero-padded minutes and seconds
-        oss << setw(2) << setfill('0') << displayHours << ":"
-            << setw(2) << setfill('0') << t.minutes << ":"
-            << setw(2) << setfill('0') << t.seconds << period;
+        oss << std::setw(2) << std::setfill('0') << displayHours << ":"
+            << std::setw(2) << t.minutes << ":"
+            << std::setw(2) << t.seconds << period;
 
         return oss.str();
     }
@@ -186,19 +190,19 @@ namespace T{
         return !(lhs < rhs) && !(lhs > rhs);
     }
 
-    ostream & T::operator<<(ostream& oss, Time const& time){
-        oss << setw(2) << setfill('0') << time.hours << ':' 
-            << setw(2) << time.minutes << ':' 
-            << setw(2) << time.seconds;
+    std::ostream & T::operator<<(std::ostream& oss, Time const& time){
+        oss << std::setw(2) << std::setfill('0') << time.hours << ':' 
+            << std::setw(2) << time.minutes << ':' 
+            << std::setw(2) << time.seconds;
         return oss;
     }
     
-    istream & T::operator>>(istream& iss, Time& time){
+    std::istream & T::operator>>(std::istream& iss, Time& time){
         char c {};
         iss >> time.hours >> c >> time.minutes >> c >> time.seconds;
         if (not is_valid(time)){
             //cout << "Fail, setting failbit" << endl;
-            iss.setstate(ios_base::failbit);
+            iss.setstate(std::ios_base::failbit);
         }
         return iss;
     }
