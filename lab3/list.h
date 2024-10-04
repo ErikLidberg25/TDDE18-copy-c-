@@ -17,10 +17,10 @@ private:
 public:
     // Constructor, Destructor
     LinkedList(Node *headPtr);
-    //~LinkedList();
+    ~LinkedList();
 
     // Copy and Move Semantics
-    LinkedList(const LinkedList &other);
+    LinkedList(LinkedList &other);
     LinkedList &operator=(const LinkedList &other);
     LinkedList(LinkedList &&other) noexcept;
     LinkedList &operator=(LinkedList &&other) noexcept;

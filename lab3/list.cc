@@ -1,65 +1,93 @@
 #include "list.h"
 #include <iostream>
 #include <ostream>
-#define ever ;; 
-
+#define ever ;;
 
 // Default constructor
 LinkedList::LinkedList(Node *headPtr) : head(headPtr) {}
 
 // Destructor
-~LinkedList::LinkedList()
+LinkedList::~LinkedList()
 {
+
     // Free allocated memory
-    for(int i{0}; i < listSize; ++i){
-        remove 
+    int localSize{listSize};
+
+    for (int i{localSize}; i > localSize; --i)
+    {
+        remove(i);
     }
 }
 
-// // Copy constructor
-// LinkedList(const LinkedList &other)
-// {
-// }
-
-// // Kopiering
-// LinkedList & operator=(const LinkedList &other)
-// {
-
-//     return *this;
-// }
-
-
-
-void LinkedList::insertAction(Node* currNode, Node* insertNode)
+LinkedList::LinkedList(LinkedList &other)
 {
-   if(currNode->next == nullptr){
+    if (other.is_empty())
+    {
+        return;
+    }
+    Node *currNode{other.head};
+    head = nullptr;
+
+    for (ever)
+    {
+        std::cout << "Current Value is: " << currNode->value << std::endl;
+        (*this).insert(currNode->value);
+        if (currNode->next == nullptr)
+        {
+            break;
+        }
+        currNode = currNode->next;
+    }
+    // return *this;
+}
+
+// Kopiering
+LinkedList &LinkedList::operator=(const LinkedList &other)
+{
+    head = other.head;
+    return *this;
+}
+
+void LinkedList::insertAction(Node *currNode, Node *insertNode)
+{
+    if (currNode->next == nullptr)
+    {
         currNode->next = insertNode;
         insertNode->next = nullptr;
         ++listSize;
-   }else{
-        Node* nextNode = currNode->next;
-        if (insertNode->value <= nextNode->value){
+    }
+    else
+    {
+        Node *nextNode = currNode->next;
+        if (insertNode->value <= nextNode->value)
+        {
             insertNode->next = nextNode;
             currNode->next = insertNode;
             ++listSize;
-        }else{
+        }
+        else
+        {
             insertAction(nextNode, insertNode);
         }
-   }
+    }
 }
-
 
 void LinkedList::insert(int value)
 {
-    Node* temp{new Node{value, nullptr}};
-    if(head == nullptr){
+    Node *temp{new Node{value, nullptr}};
+    if (head == nullptr)
+    {
         head = temp;
         ++listSize;
-    }else if(value < head->value){
+    }
+    else if (value < head->value)
+    {
         temp->next = head;
         head = temp;
         ++listSize;
-    }else{
+    }
+    else
+    {
         insertAction(head, temp);
     }
 }
@@ -67,18 +95,22 @@ void LinkedList::insert(int value)
 // // Remove a node by value
 void LinkedList::remove(int index)
 {
-    Node* currNode{head};
+    Node *currNode{head};
 
+    for (int i = 0; i < index; ++i)
+    {
 
-    for(int i = 0; i < index; ++i){
-        
-        if (i == index - 1){
-            
-            if(i + 1 == listSize){ //Last element
+        if (i == index - 1)
+        {
+
+            if (i + 1 == listSize)
+            { // Last element
                 delete currNode->next;
                 --listSize;
-            }else{ //Not last element to remove
-                Node* temp{currNode->next};
+            }
+            else
+            { // Not last element to remove
+                Node *temp{currNode->next};
                 currNode->next = nullptr;
                 delete currNode->next;
                 currNode->next = temp->next;
@@ -92,11 +124,14 @@ void LinkedList::remove(int index)
 }
 
 // Print the list
-void LinkedList::print() const{
-    Node* currNode{head};
-    for(ever){
+void LinkedList::print() const
+{
+    Node *currNode{head};
+    for (ever)
+    {
         std::cout << currNode->value;
-        if(currNode->next == nullptr){
+        if (currNode->next == nullptr)
+        {
             break;
         }
         std::cout << ", ";
@@ -108,9 +143,10 @@ void LinkedList::print() const{
 // // Access a value by index
 int LinkedList::at(int index) const
 {
-    Node* currNode{head};
+    Node *currNode{head};
 
-    for (int i{0}; i < index; ++i){
+    for (int i{0}; i < index; ++i)
+    {
         currNode = currNode->next;
     }
     return currNode->value;

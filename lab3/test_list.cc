@@ -33,13 +33,15 @@ TEST_CASE( "Create an empty list" ) {
   l.insert(3);
   l.insert(2);
   l.insert(-7);
-
-  l.remove(3);
-  l.remove(3);
-  l.remove(3);
+  cout << "No Core DUMPED" << endl; 
+  LinkedList lCopy{l};
+  cout << "Core DUMPED" << endl;
+  l.print();
+  cout << "Core DUMPED 2" << endl;
+  lCopy.print();
+  cout << "Core DUMPED 3" << endl;
 
   //cout << l.print();
-  l.print();
 
   cout << l.at(2) << endl;
   cout << l.at(0) << endl;
