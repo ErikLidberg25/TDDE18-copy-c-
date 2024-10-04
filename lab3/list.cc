@@ -8,10 +8,13 @@
 LinkedList::LinkedList(Node *headPtr) : head(headPtr) {}
 
 // Destructor
-// ~LinkedList()
-// {
-//     // Free allocated memory
-// }
+~LinkedList::LinkedList()
+{
+    // Free allocated memory
+    for(int i{0}; i < listSize; ++i){
+        remove 
+    }
+}
 
 // // Copy constructor
 // LinkedList(const LinkedList &other)
@@ -86,7 +89,6 @@ void LinkedList::remove(int index)
 
         currNode = currNode->next;
     }
-    
 }
 
 // Print the list
@@ -104,11 +106,15 @@ void LinkedList::print() const{
 }
 
 // // Access a value by index
-// int at(int index) const
-// {
+int LinkedList::at(int index) const
+{
+    Node* currNode{head};
 
-//     return 0;
-// }
+    for (int i{0}; i < index; ++i){
+        currNode = currNode->next;
+    }
+    return currNode->value;
+}
 int LinkedList::size() const
 {
     return listSize;

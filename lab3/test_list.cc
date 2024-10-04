@@ -17,7 +17,7 @@
 #include "list.h"
 
 #include <random>
-
+using namespace std;
 //=======================================================================
 // Test cases
 //=======================================================================
@@ -36,9 +36,13 @@ TEST_CASE( "Create an empty list" ) {
 
   l.remove(3);
   l.remove(3);
+  l.remove(3);
 
   //cout << l.print();
   l.print();
+
+  cout << l.at(2) << endl;
+  cout << l.at(0) << endl;
 }
 
 // It is your job to create new test cases and fully test your Sorted_List class
