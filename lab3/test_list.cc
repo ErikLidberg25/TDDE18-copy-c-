@@ -21,30 +21,78 @@ using namespace std;
 //=======================================================================
 // Test cases
 //=======================================================================
-
 TEST_CASE( "Create an empty list" ) {
-  LinkedList l{nullptr};
-  
-
+  LinkedList l{nullptr};  
   REQUIRE( l.is_empty() == true );
-  REQUIRE( l.size() == 0 );
-  l.insert(1);
-  l.insert(3);
-  l.insert(3);
-  l.insert(2);
-  l.insert(-7);
-  cout << "No Core DUMPED" << endl; 
-  LinkedList lCopy{l};
-  cout << "Core DUMPED" << endl;
-  l.print();
-  cout << "Core DUMPED 2" << endl;
-  lCopy.print();
-  cout << "Core DUMPED 3" << endl;
-
-  //cout << l.print();
-
-  cout << l.at(2) << endl;
-  cout << l.at(0) << endl;
 }
+
+TEST_CASE( "Size" ) {
+  LinkedList l{nullptr}; 
+  REQUIRE( l.size() == 0 );
+  l.insert(5);
+  l.insert(8); 
+  REQUIRE( l.size() == 2 );
+  LinkedList l2 = l;
+  REQUIRE( l2.size() == 2 );
+  LinkedList l3{l};
+  REQUIRE( l3.size() == 2 );
+
+}
+
+
+TEST_CASE( "Print and insert list" ) {
+  LinkedList l{nullptr};
+  LinkedList l2{nullptr};
+  REQUIRE(l2.print() == "");
+  l.insert(5);
+  l.insert(8);
+  l.insert(3);
+  REQUIRE(l.print() == "3, 5, 8");
+}
+
+
+
+TEST_CASE( "At" ) {
+  LinkedList l{nullptr};
+  l.insert(5);
+  l.insert(8);
+  l.insert(6);
+  REQUIRE( l.at(0) == 5 );
+  REQUIRE( l.at(1) == 6 );
+  REQUIRE( l.at(2) == 8 );
+  REQUIRE( l.at(3) == -1 );
+
+}
+
+TEST_CASE( "Remove" ) {
+  LinkedList l{nullptr};
+  l.remove(5); 
+  l.insert(5);
+  l.remove(6); 
+  l.insert(8);
+  l.remove(5);
+  REQUIRE( l.print() == "8");
+}
+
+
+
+TEST_CASE( "Copy list" ) {
+  LinkedList l{nullptr};
+  //TODO 7-1
+  LinkedList l4{l};
+  REQUIRE(l4.print() == l.print());
+  l.insert(5);
+  l.insert(8);
+  LinkedList l2{l};
+  //This is still gonna call the copy constructor. Need to first create l3 and then do l3 = l; done
+  LinkedList l3{nullptr};
+  l3 = l;
+  l.insert(7);
+  REQUIRE(l2.print() != l.print());
+  REQUIRE(l3.print() != l.print());
+}
+
+
+
 
 // It is your job to create new test cases and fully test your Sorted_List class

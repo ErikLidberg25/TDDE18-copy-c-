@@ -11,11 +11,8 @@ LinkedList::~LinkedList()
 {
 
     // Free allocated memory
-    int localSize{listSize};
-
-    for (int i{localSize}; i > localSize; --i)
-    {
-        remove(i);
+    while (!is_empty()){
+        remove (head->value);
     }
 }
 
@@ -124,20 +121,21 @@ void LinkedList::remove(int index)
 }
 
 // Print the list
-void LinkedList::print() const
+std::string LinkedList::print()
 {
     Node *currNode{head};
-    for (ever)
+    std::string s{""};
+    for(ever)
     {
-        std::cout << currNode->value;
+        s = s + std::to_string(currNode->value);
         if (currNode->next == nullptr)
         {
             break;
         }
-        std::cout << ", ";
+         s = s + ", ";
         currNode = currNode->next;
     }
-    std::cout << std::endl;
+    return s;
 }
 
 // // Access a value by index

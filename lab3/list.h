@@ -1,6 +1,8 @@
 #ifndef list_h
 #define list_h
 
+#include <string>
+
 class LinkedList
 {
 
@@ -29,7 +31,7 @@ public:
 
     void insert(int value);
     void remove(int value);
-    void print() const;
+    std::string print();
     int at(int index) const;
     int size() const;
     bool is_empty() const;
