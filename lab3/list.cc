@@ -11,19 +11,23 @@ LinkedList::~LinkedList()
 {
 
     // Free allocated memory
-    while (!is_empty()){
-        remove (head->value);
+    int size{listSize};
+
+    for (int i {size}; i > 0; --i){
+        remove(i);
     }
+    delete head;
 }
 
-LinkedList::LinkedList(LinkedList &other)
+LinkedList::LinkedList(LinkedList const &other)
 {
+    head = nullptr;
     if (other.is_empty())
     {
         return;
     }
     Node *currNode{other.head};
-    head = nullptr;
+    
 
     for (ever)
     {
@@ -38,10 +42,12 @@ LinkedList::LinkedList(LinkedList &other)
     // return *this;
 }
 
-// Kopiering
-LinkedList &LinkedList::operator=(const LinkedList &other)
+// Move
+LinkedList &LinkedList::operator=(LinkedList const &other)
 {
-    head = other.head;
+    LinkedList temp{other};
+    std::swap(head, temp.head);
+    listSize = temp.size();
     return *this;
 }
 
@@ -92,12 +98,24 @@ void LinkedList::insert(int value)
 // // Remove a node by value
 void LinkedList::remove(int index)
 {
+
+    if (is_empty() or index < 0 or index >= listSize) {
+        return; // Or handle error (e.g., throw an exception)
+    }
+
     Node *currNode{head};
+    if (index == 0) {
+        head = currNode->next; // Move head to the next node
+        delete currNode;       // Delete the old head
+        --listSize;            // Decrement size
+        return;                // Exit function
+    }
 
-    for (int i = 0; i < index; ++i)
+    for (int i = 0; i < index-1; ++i)
     {
+        
 
-        if (i == index - 1)
+        if (i == index-1)
         {
 
             if (i + 1 == listSize)
@@ -107,32 +125,46 @@ void LinkedList::remove(int index)
             }
             else
             { // Not last element to remove
-                Node *temp{currNode->next};
-                currNode->next = nullptr;
-                delete currNode->next;
+                Node* temp{currNode->next};
                 currNode->next = temp->next;
+                //delete currNode->next;
                 delete temp;
                 --listSize;
+                return;
             }
         }
 
         currNode = currNode->next;
+        
+
     }
 }
 
+
 // Print the list
-std::string LinkedList::print()
+void LinkedList::print(){
+    std::cout << to_string() << std::endl;
+}
+std::string LinkedList::to_string()
 {
     Node *currNode{head};
     std::string s{""};
+    if (currNode == nullptr)
+    {
+        
+        return s;
+        
+    }
+    
     for(ever)
     {
+        
         s = s + std::to_string(currNode->value);
         if (currNode->next == nullptr)
         {
             break;
         }
-         s = s + ", ";
+        s = s + ", ";
         currNode = currNode->next;
     }
     return s;

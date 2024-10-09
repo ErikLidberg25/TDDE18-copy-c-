@@ -22,7 +22,7 @@ public:
     ~LinkedList();
 
     // Copy and Move Semantics
-    LinkedList(LinkedList &other);
+    LinkedList(LinkedList const &other);
     LinkedList &operator=(const LinkedList &other);
     LinkedList(LinkedList &&other) noexcept;
     LinkedList &operator=(LinkedList &&other) noexcept;
@@ -31,7 +31,8 @@ public:
 
     void insert(int value);
     void remove(int value);
-    std::string print();
+    std::string to_string();
+    void print();
     int at(int index) const;
     int size() const;
     bool is_empty() const;

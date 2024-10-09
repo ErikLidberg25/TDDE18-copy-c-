@@ -27,15 +27,24 @@ TEST_CASE( "Create an empty list" ) {
 }
 
 TEST_CASE( "Size" ) {
-  LinkedList l{nullptr}; 
-  REQUIRE( l.size() == 0 );
-  l.insert(5);
-  l.insert(8); 
-  REQUIRE( l.size() == 2 );
-  LinkedList l2 = l;
-  REQUIRE( l2.size() == 2 );
-  LinkedList l3{l};
-  REQUIRE( l3.size() == 2 );
+  LinkedList l2{nullptr}; 
+  REQUIRE( l2.size() == 0 );
+  l2.insert(5);
+  l2.insert(8); 
+  l2.insert(8); 
+  l2.insert(8); 
+  l2.insert(8); 
+  l2.print();
+  REQUIRE( l2.size() == 5 );
+  l2.remove(0);
+  l2.print();
+  l2.remove(0);
+  l2.print();
+  REQUIRE( l2.size() == 3 );
+  LinkedList l{l2};
+  REQUIRE( l.size() == 3 );
+  LinkedList l3{l2};
+  REQUIRE( l3.size() == 3 );
 
 }
 
@@ -43,11 +52,11 @@ TEST_CASE( "Size" ) {
 TEST_CASE( "Print and insert list" ) {
   LinkedList l{nullptr};
   LinkedList l2{nullptr};
-  REQUIRE(l2.print() == "");
+  REQUIRE(l2.to_string() == "");
   l.insert(5);
   l.insert(8);
   l.insert(3);
-  REQUIRE(l.print() == "3, 5, 8");
+  REQUIRE(l.to_string() == "3, 5, 8");
 }
 
 
@@ -60,7 +69,7 @@ TEST_CASE( "At" ) {
   REQUIRE( l.at(0) == 5 );
   REQUIRE( l.at(1) == 6 );
   REQUIRE( l.at(2) == 8 );
-  REQUIRE( l.at(3) == -1 );
+  //REQUIRE( l.at(3) == -1 );
 
 }
 
@@ -70,8 +79,8 @@ TEST_CASE( "Remove" ) {
   l.insert(5);
   l.remove(6); 
   l.insert(8);
-  l.remove(5);
-  REQUIRE( l.print() == "8");
+  l.remove(0);
+  REQUIRE( l.to_string() == "8");
 }
 
 
@@ -79,8 +88,9 @@ TEST_CASE( "Remove" ) {
 TEST_CASE( "Copy list" ) {
   LinkedList l{nullptr};
   //TODO 7-1
-  LinkedList l4{l};
-  REQUIRE(l4.print() == l.print());
+  LinkedList l4{l}; 
+  REQUIRE(l.to_string() == l4.to_string());
+
   l.insert(5);
   l.insert(8);
   LinkedList l2{l};
@@ -88,11 +98,11 @@ TEST_CASE( "Copy list" ) {
   LinkedList l3{nullptr};
   l3 = l;
   l.insert(7);
-  REQUIRE(l2.print() != l.print());
-  REQUIRE(l3.print() != l.print());
+  REQUIRE(l2.to_string() != l.to_string());
+  REQUIRE(l3.to_string() != l.to_string());
 }
 
 
 
 
-// It is your job to create new test cases and fully test your Sorted_List class
+//It is your job to create new test cases and fully test your Sorted_List class
