@@ -10,28 +10,30 @@ LinkedList::LinkedList(Node *headPtr) : head(headPtr) {}
 LinkedList::~LinkedList()
 {
 
-    // Free allocated memory
-    int size{listSize};
-
-    for (int i {size}; i > 0; --i){
-        remove(i);
+    while (!is_empty()) {
+       remove(0); 
     }
-    delete head;
 }
+//Move constructor
+ LinkedList::LinkedList(LinkedList &&other){
+    head = other.head;
+    listSize = other.listSize;
+    other.head = nullptr;
+ }
 
+//Copy constructor
 LinkedList::LinkedList(LinkedList const &other)
 {
     head = nullptr;
+    
     if (other.is_empty())
     {
         return;
     }
-    Node *currNode{other.head};
-    
 
+    Node *currNode{other.head};
     for (ever)
     {
-        std::cout << "Current Value is: " << currNode->value << std::endl;
         (*this).insert(currNode->value);
         if (currNode->next == nullptr)
         {
@@ -39,10 +41,18 @@ LinkedList::LinkedList(LinkedList const &other)
         }
         currNode = currNode->next;
     }
-    // return *this;
 }
 
 // Move
+LinkedList &LinkedList::operator=(LinkedList &&other)
+{
+
+    head = other.head;
+    listSize = other.listSize;
+    other.head = nullptr;
+    return *this;
+}
+// Copy
 LinkedList &LinkedList::operator=(LinkedList const &other)
 {
     LinkedList temp{other};
@@ -105,10 +115,10 @@ void LinkedList::remove(int index)
 
     Node *currNode{head};
     if (index == 0) {
-        head = currNode->next; // Move head to the next node
-        delete currNode;       // Delete the old head
-        --listSize;            // Decrement size
-        return;                // Exit function
+        head = currNode->next; 
+        delete currNode;       
+        --listSize;            
+        return;                
     }
 
     for (int i = 0; i < index-1; ++i)

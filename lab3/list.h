@@ -23,9 +23,9 @@ public:
 
     // Copy and Move Semantics
     LinkedList(LinkedList const &other);
-    LinkedList &operator=(const LinkedList &other);
-    LinkedList(LinkedList &&other) noexcept;
-    LinkedList &operator=(LinkedList &&other) noexcept;
+    LinkedList &operator=(LinkedList const &other);
+    LinkedList(LinkedList &&other);
+    LinkedList &operator=(LinkedList &&other) ;
 
     // Public functions to manipulate the list
 

@@ -34,12 +34,9 @@ TEST_CASE( "Size" ) {
   l2.insert(8); 
   l2.insert(8); 
   l2.insert(8); 
-  l2.print();
   REQUIRE( l2.size() == 5 );
   l2.remove(0);
-  l2.print();
   l2.remove(0);
-  l2.print();
   REQUIRE( l2.size() == 3 );
   LinkedList l{l2};
   REQUIRE( l.size() == 3 );
@@ -93,8 +90,8 @@ TEST_CASE( "Copy list" ) {
 
   l.insert(5);
   l.insert(8);
+
   LinkedList l2{l};
-  //This is still gonna call the copy constructor. Need to first create l3 and then do l3 = l; done
   LinkedList l3{nullptr};
   l3 = l;
   l.insert(7);
@@ -102,6 +99,30 @@ TEST_CASE( "Copy list" ) {
   REQUIRE(l3.to_string() != l.to_string());
 }
 
+
+
+TEST_CASE("Move list" ) {
+
+  string s{""};
+  string s2{};
+  string s3{""};
+
+  LinkedList l{nullptr};
+  //TODO 7-1
+  LinkedList l2{nullptr};
+  l2 = move(l); 
+  REQUIRE(l2.to_string() == s);
+
+  l2.insert(5);
+  l2.insert(8);
+  s2 = l2.to_string();
+  
+  LinkedList l3{nullptr};
+  l3 = move(l2);
+
+  REQUIRE(l3.to_string() == s2);
+  REQUIRE(l2.to_string() == "");
+}
 
 
 
