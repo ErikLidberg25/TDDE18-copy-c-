@@ -105,12 +105,11 @@ TEST_CASE("Move list" ) {
 
   string s{""};
   string s2{};
-  string s3{""};
+  string s3{};
 
   LinkedList l{nullptr};
   //TODO 7-1
-  LinkedList l2{nullptr};
-  l2 = move(l); 
+  LinkedList l2{move(l)};
   REQUIRE(l2.to_string() == s);
 
   l2.insert(5);
@@ -122,6 +121,20 @@ TEST_CASE("Move list" ) {
 
   REQUIRE(l3.to_string() == s2);
   REQUIRE(l2.to_string() == "");
+
+
+   LinkedList l4{nullptr};
+
+  l4.insert(5);
+  l4.insert(8);
+  l4.insert(6);
+
+  s3 = l4.to_string();
+  l4 = move(l3);
+
+  REQUIRE(l3.to_string() == s3);
+
+
 }
 
 

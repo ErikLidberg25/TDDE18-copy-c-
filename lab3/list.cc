@@ -46,10 +46,15 @@ LinkedList::LinkedList(LinkedList const &other)
 // Move
 LinkedList &LinkedList::operator=(LinkedList &&other)
 {
-
+    //Node* temp {head};
+    while (!is_empty()) {
+        remove(0); 
+    }
     head = other.head;
     listSize = other.listSize;
     other.head = nullptr;
+    //other.head = temp;
+    //temp = nullptr;
     return *this;
 }
 // Copy
@@ -123,8 +128,6 @@ void LinkedList::remove(int index)
 
     for (int i = 0; i < index-1; ++i)
     {
-        
-
         if (i == index-1)
         {
 
