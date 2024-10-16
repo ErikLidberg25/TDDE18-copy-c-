@@ -10,7 +10,7 @@ LinkedList::LinkedList(Node *headPtr) : head(headPtr) {}
 LinkedList::~LinkedList()
 {
 
-    while (!is_empty()) {
+    while (!is_empty()) { 
        remove(0); 
     }
 }
@@ -34,7 +34,7 @@ LinkedList::LinkedList(LinkedList const &other)
     Node *currNode{other.head};
     for (ever)
     {
-        (*this).insert(currNode->value);
+        (*this).insert(currNode->value);// skapar helt nya noder med de värden från de gamla
         if (currNode->next == nullptr)
         {
             break;
@@ -68,7 +68,7 @@ LinkedList &LinkedList::operator=(LinkedList const &other)
 
 void LinkedList::insertAction(Node *currNode, Node *insertNode)
 {
-    if (currNode->next == nullptr)
+    if (currNode->next == nullptr) // Om sista element är null lägg till efter peka om
     {
         currNode->next = insertNode;
         insertNode->next = nullptr;
@@ -76,8 +76,8 @@ void LinkedList::insertAction(Node *currNode, Node *insertNode)
     }
     else
     {
-        Node *nextNode = currNode->next;
-        if (insertNode->value <= nextNode->value)
+        Node *nextNode = currNode->next; 
+        if (insertNode->value <= nextNode->value) //Om nästkommande nods värde är större lägg in nya noden
         {
             insertNode->next = nextNode;
             currNode->next = insertNode;
@@ -85,7 +85,7 @@ void LinkedList::insertAction(Node *currNode, Node *insertNode)
         }
         else
         {
-            insertAction(nextNode, insertNode);
+            insertAction(nextNode, insertNode); 
         }
     }
 }
@@ -137,9 +137,9 @@ void LinkedList::remove(int index)
                 --listSize;
             }
             else
-            { // Not last element to remove
-                Node* temp{currNode->next};
-                currNode->next = temp->next;
+            { 
+                Node* temp{currNode->next}; // Temp till itemet som vi ska ta bort
+                currNode->next = temp->next; //Point to element after the removed
                 //delete currNode->next;
                 delete temp;
                 --listSize;
