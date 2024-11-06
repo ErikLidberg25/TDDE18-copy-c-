@@ -21,14 +21,13 @@ public:
     LinkedList(Node *headPtr);
     ~LinkedList();
 
-    // Copy and Move Semantics
+    // Copy and Move constructor and assignment operator
     LinkedList(LinkedList const &other);
     LinkedList &operator=(LinkedList const &other);
     LinkedList(LinkedList &&other);
     LinkedList &operator=(LinkedList &&other) ;
 
     // Public functions to manipulate the list
-
     void insert(int value);
     void remove(int value);
     std::string to_string();

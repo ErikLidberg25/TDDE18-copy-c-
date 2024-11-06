@@ -18,6 +18,7 @@ LinkedList::~LinkedList()
  LinkedList::LinkedList(LinkedList &&other){
     head = other.head;
     listSize = other.listSize;
+    other.listSize = 0;
     other.head = nullptr;
  }
 
@@ -50,9 +51,13 @@ LinkedList &LinkedList::operator=(LinkedList &&other)
     while (!is_empty()) {
         remove(0); 
     }
+
     head = other.head;
     listSize = other.listSize;
+    
+    other.listSize = 0;
     other.head = nullptr;
+    
     //other.head = temp;
     //temp = nullptr;
     return *this;
@@ -100,7 +105,7 @@ void LinkedList::insert(int value)
     }
     else if (value < head->value)
     {
-        temp->next = head;
+        temp->next = head; //Take ptr from head
         head = temp;
         ++listSize;
     }
@@ -125,8 +130,8 @@ void LinkedList::remove(int index)
         --listSize;            
         return;                
     }
-
-    for (int i = 0; i < index-1; ++i)
+    
+    for (int i = 0; i <= index-1; ++i)
     {
         if (i == index-1)
         {
@@ -164,14 +169,10 @@ std::string LinkedList::to_string()
     std::string s{""};
     if (currNode == nullptr)
     {
-        
-        return s;
-        
+        return s; 
     }
     
-    for(ever)
-    {
-        
+    for(ever){
         s = s + std::to_string(currNode->value);
         if (currNode->next == nullptr)
         {
@@ -186,6 +187,10 @@ std::string LinkedList::to_string()
 // // Access a value by index
 int LinkedList::at(int index) const
 {
+    if (index < 0 or index > size()){
+        return -1;
+    }
+
     Node *currNode{head};
 
     for (int i{0}; i < index; ++i)

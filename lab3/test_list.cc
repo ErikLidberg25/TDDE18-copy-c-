@@ -26,6 +26,158 @@ TEST_CASE( "Create an empty list" ) {
   REQUIRE( l.is_empty() == true );
 }
 
+TEST_CASE("Insert elements into the list") {
+    LinkedList list{nullptr};
+    
+    SECTION("Inserting a single element") {
+        list.insert(10);
+        REQUIRE(list.size() == 1);
+        REQUIRE(list.at(0) == 10);
+    }
+    
+    SECTION("Inserting multiple elements") {
+        list.insert(10);
+        list.insert(5);
+        list.insert(20);
+
+        REQUIRE(list.size() == 3);
+        REQUIRE(list.at(0) == 5);
+        REQUIRE(list.at(1) == 10);
+        REQUIRE(list.at(2) == 20);
+    }
+}
+
+TEST_CASE("Remove elements from the list") {
+    LinkedList list{nullptr};
+    list.insert(10);
+    list.insert(5);
+    list.insert(20);
+
+    SECTION("Remove element at index 0 (head)") {
+        list.remove(0);
+        REQUIRE(list.size() == 2);
+        REQUIRE(list.at(0) == 10);
+        REQUIRE(list.at(1) != 10); 
+        REQUIRE(list.at(1) == 20);
+    }
+
+    SECTION("Remove element at middle index") {
+        list.remove(1);
+        REQUIRE(list.size() == 2);
+        REQUIRE(list.at(0) == 5);
+        REQUIRE(list.at(1) == 20);
+    }
+
+    SECTION("Remove element at the end") {
+        list.remove(2);
+        REQUIRE(list.size() == 2);
+        REQUIRE(list.at(0) == 5);
+        REQUIRE(list.at(1) == 10);
+    }
+
+    SECTION("Remove element from an empty list (no-op)") {
+        LinkedList emptyList{nullptr};
+        emptyList.remove(0);
+        REQUIRE(emptyList.size() == 0);
+        REQUIRE(emptyList.is_empty() == true);
+    }
+}
+
+TEST_CASE("Copy constructor creates a deep copy") {
+    LinkedList list{nullptr};
+    list.insert(10);
+    list.insert(5);
+    list.insert(20);
+
+    LinkedList copyList{list}; // Copy constructor
+
+    REQUIRE(copyList.size() == 3);
+    REQUIRE(copyList.at(0) == 5);
+    REQUIRE(copyList.at(1) == 10);
+    REQUIRE(copyList.at(2) == 20);
+
+    // Modify original list and verify the copy remains unchanged
+    list.insert(25);
+    REQUIRE(list.size() == 4);
+    REQUIRE(copyList.size() == 3); // Copy should be unchanged
+}
+
+TEST_CASE("at") {
+    LinkedList list{nullptr};
+    list.insert(10);
+    list.insert(5);
+    list.insert(11);
+
+ 
+
+    REQUIRE(list.size() == 3);
+    REQUIRE(list.at(2) == 11);
+    REQUIRE(list.at(0) == 5);
+    REQUIRE(list.at(1) == 10);
+    REQUIRE(list.at(7) == -1);
+}
+
+TEST_CASE("Move constructor transfers ownership") {
+    LinkedList list{nullptr};
+    list.insert(10);
+    list.insert(5);
+
+    LinkedList movedList{std::move(list)}; // Move constructor
+
+    REQUIRE(movedList.size() == 2);
+    REQUIRE(movedList.at(0) == 5);
+    REQUIRE(movedList.at(1) == 10);
+
+    // Original list should be empty
+    REQUIRE(list.size() == 0);
+    REQUIRE(list.is_empty() == true);
+}
+
+TEST_CASE("Move assignment transfers ownership") {
+    LinkedList list{nullptr};
+    list.insert(10);
+    list.insert(5);
+
+    LinkedList anotherList{nullptr};
+    anotherList = std::move(list); // Move assignment
+
+    REQUIRE(anotherList.size() == 2);
+    REQUIRE(anotherList.at(0) == 5);
+    REQUIRE(anotherList.at(1) == 10);
+
+    // Original list should be empty
+    REQUIRE(list.size() == 0);
+    REQUIRE(list.is_empty() == true);
+}
+
+TEST_CASE("Copy assignment creates a deep copy") {
+    LinkedList list{nullptr};
+    list.insert(10);
+    list.insert(5);
+
+    LinkedList anotherList{nullptr};
+    anotherList = list; // Copy assignment
+
+    REQUIRE(anotherList.size() == 2);
+    REQUIRE(anotherList.at(0) == 5);
+    REQUIRE(anotherList.at(1) == 10);
+
+    // Modify original list and verify the copy remains unchanged
+    list.insert(20);
+    REQUIRE(list.size() == 3);
+    REQUIRE(anotherList.size() == 2); // Copy should be unchanged
+}
+
+TEST_CASE("to_string returns correct list representation") {
+    LinkedList list{nullptr};
+    list.insert(10);
+    list.insert(5);
+    list.insert(20);
+
+    REQUIRE(list.to_string() == "5, 10, 20");
+    list.remove(1);
+    REQUIRE(list.to_string() == "5, 20");
+}
 TEST_CASE( "Size" ) {
   LinkedList l2{nullptr}; 
   REQUIRE( l2.size() == 0 );
@@ -95,8 +247,8 @@ TEST_CASE( "Copy list" ) {
   LinkedList l3{nullptr};
   l3 = l;
   l.insert(7);
-  REQUIRE(l2.to_string() != l.to_string());
-  REQUIRE(l3.to_string() != l.to_string());
+  REQUIRE_FALSE(l2.to_string() == l.to_string());
+  REQUIRE_FALSE(l3.to_string() == l.to_string());
 }
 
 
@@ -130,7 +282,7 @@ TEST_CASE("Move list" ) {
   l4.insert(6);
 
   s3 = l4.to_string();
-  l4 = move(l3);
+  l3 = move(l4);
 
   REQUIRE(l3.to_string() == s3);
 
