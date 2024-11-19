@@ -29,6 +29,13 @@ LinkedList::~LinkedList()
 }
 //Move constructor
  LinkedList::LinkedList(LinkedList &&other){
+    if (other.is_empty()){
+        while (!is_empty()) {
+            remove(0);
+        }
+        head = nullptr;
+        return;
+    }
     head = other.head;
     listSize = other.listSize;
     other.listSize = 0;
@@ -38,12 +45,18 @@ LinkedList::~LinkedList()
 //Copy constructor
 LinkedList::LinkedList(LinkedList const &other)
 {
-    head = nullptr;
-    
-    if (other.is_empty())
-    {
-        return;
+    if (other.is_empty()){
+        while (!is_empty()) {
+            remove(0);
+        }
+        head = nullptr;
+        return; 
     }
+    
+    head = nullptr;
+
+    
+    
 
     Node* currNode{other.head};
     Node* insertNode{new Node{other.head->value, nullptr}};
@@ -52,7 +65,7 @@ LinkedList::LinkedList(LinkedList const &other)
     ++listSize;
     while(currNode != nullptr)
     {
-        //insert(currNode->value);// skapar helt nya noder med de värden från de gamla
+        //insert(currNode->value);// skapar helt nya noder med värderna från de gamla
         insertNode->next = new Node{currNode->value, nullptr};
         insertNode = insertNode->next;
         listSize++;
@@ -87,6 +100,13 @@ LinkedList &LinkedList::operator=(LinkedList &&other)
 // Copy
 LinkedList &LinkedList::operator=(LinkedList const &other)
 {
+    if (other.is_empty() and !is_empty() ){
+        while (!is_empty()) {
+            remove(0);
+        }
+        
+        return *this; 
+    }
     LinkedList temp{other};
     std::swap(head, temp.head);
     listSize = temp.size();
@@ -141,7 +161,7 @@ void LinkedList::insert(int value)
 void LinkedList::remove(int index)
 {
 
-    if (is_empty() or index < 0 or index >= listSize) {
+    if (is_empty() or index < 0 or index > listSize) {
         return; // Or handle error (e.g., throw an exception)
     }
 
@@ -187,6 +207,7 @@ void LinkedList::print() const{
 }
 std::string LinkedList::to_string() const
 {
+    
     Node *currNode{head};
     std::string s{""};
     if (currNode == nullptr)
@@ -209,6 +230,10 @@ std::string LinkedList::to_string() const
 // // Access a value by index
 int LinkedList::at(int index) const
 {
+    if (is_empty()){
+        return -1;
+    }
+
     if (index < 0 or index > size()){
         return -1;
     }

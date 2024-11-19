@@ -18,6 +18,11 @@
 
 #include <random>
 using namespace std;
+
+// TODO: Complementary work: Test cases insufficient, what if a list is 
+// empty for all functions? 
+// COMMENT: Try copying an empty list into a nonempty list
+
 //=======================================================================
 // Test cases
 //=======================================================================
@@ -100,6 +105,19 @@ TEST_CASE("Copy constructor creates a deep copy") {
     list.insert(25);
     REQUIRE(list.size() == 4);
     REQUIRE(copyList.size() == 3); // Copy should be unchanged
+    
+    SECTION("Copy from empty list") {
+      LinkedList emptyList{};
+      LinkedList list{};
+      string S{};
+      list.insert(10);
+      list.insert(5);
+      list.insert(20);
+      S = "";
+      list = LinkedList{emptyList};
+      REQUIRE(list.to_string() == S);
+      
+    }
 }
 
 TEST_CASE("at") {
@@ -115,6 +133,12 @@ TEST_CASE("at") {
     REQUIRE(list.at(0) == 5);
     REQUIRE(list.at(1) == 10);
     REQUIRE(list.at(7) == -1);
+
+    SECTION("at on empty list") {
+      LinkedList emptyList{};
+      REQUIRE(emptyList.at(2) == -1);
+        
+    }
 }
 
 TEST_CASE("Move constructor transfers ownership") {
@@ -131,6 +155,18 @@ TEST_CASE("Move constructor transfers ownership") {
     // Original list should be empty
     REQUIRE(list.size() == 0);
     REQUIRE(list.is_empty() == true);
+    SECTION("Move from empty list") {
+      LinkedList emptyList{};
+      LinkedList list{};
+      string S{};
+      list.insert(10);
+      list.insert(5);
+      list.insert(20);
+      S = "";
+      list = LinkedList{std::move(emptyList)};
+      REQUIRE(list.to_string() == S);
+      
+    }
 }
 
 TEST_CASE("Move assignment transfers ownership") {
@@ -148,6 +184,18 @@ TEST_CASE("Move assignment transfers ownership") {
     // Original list should be empty
     REQUIRE(list.size() == 0);
     REQUIRE(list.is_empty() == true);
+     SECTION("Move from empty list") {
+      LinkedList emptyList{};
+      LinkedList list{};
+      string S{};
+      list.insert(10);
+      list.insert(5);
+      list.insert(20);
+      S = "";
+      list = move(emptyList);
+      REQUIRE(list.to_string() == S);
+      
+    }
 }
 
 TEST_CASE("Copy assignment creates a deep copy") {
@@ -166,6 +214,23 @@ TEST_CASE("Copy assignment creates a deep copy") {
     list.insert(20);
     REQUIRE(list.size() == 3);
     REQUIRE(anotherList.size() == 2); // Copy should be unchanged
+
+    SECTION("Copy from empty to non empty"){
+      LinkedList nonEmptyList{};
+
+      nonEmptyList.insert(10);
+      nonEmptyList.insert(20);
+
+      LinkedList emptyList{};
+      REQUIRE(emptyList.is_empty() == true);
+
+      nonEmptyList = emptyList; // Assign empty list to non-empty list
+
+      REQUIRE(nonEmptyList.is_empty() == true);
+      REQUIRE(nonEmptyList.size() == 0);
+      REQUIRE(nonEmptyList.to_string() == "");
+
+    }
 }
 
 TEST_CASE("to_string returns correct list representation") {
