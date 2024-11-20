@@ -8,14 +8,15 @@
 class Component{
 public:
     Component(std::string const name, Connection* const l, Connection* const r);
-    virtual void clock(float timestep);
+    virtual void step(float timeStep);
     virtual float calcCurrent();
-    virtual float calcVolt();
+    float calcVolt() const;
     std::string getName() const;
     Connection getConns() const;
+    
 protected:
-    Connection* l;
-    Connection* r;
+    Connection* left;
+    Connection* right;
     std::string name;
 
 };

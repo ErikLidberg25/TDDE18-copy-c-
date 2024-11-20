@@ -3,13 +3,16 @@
 
 #include "Component.h"
 
-
-class Resistor : public Component{
+class Resistor : public Component {
 public:
-    Resistor(std::string const name, Connection* const l, Connection* const r, float res);
+    // Constructor
+    Resistor(std::string const name, float res, Connection* const left, Connection* const right);
     float calcCurrent() override;
+    void step(const float timestep) override;
+
 private:
-    float const res;
+ 
+    float const Res;
 };
 
 #endif

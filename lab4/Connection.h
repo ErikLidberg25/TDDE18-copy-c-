@@ -1,14 +1,14 @@
+
 #ifndef CONNECTION_H
 #define CONNECTION_H
 
 
-class Connection{
+class Connection {
 public:
-    Connection(float Volt);
-    float getVolt() const;
-
-protected:
-    float Volt;
+    // Constructor
+    Connection();
+    float voltage;
+    
 };
 
-#endif
+#endif // CONNECTION_H
