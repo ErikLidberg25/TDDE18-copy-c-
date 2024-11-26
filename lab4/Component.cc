@@ -1,11 +1,23 @@
 #include "Component.h"
-
-Component::Component(std::string const name, Connection* const left, Connection* const right)
-    : name(name), left(left), right(right) {
+#include <iomanip>
+#include <iostream>
+#include <cmath>
+Component::Component(std::string const name, Connection*  left_L, Connection*  right_R)
+    : name{name}, left{left_L}, right{right_R} {
 }
 
 
-float Component :: calcVolt() const {
+double Component::calcVolt() const {
+    
+    return (std::fabs(left->voltage - right->voltage));
+   
+    
+     
+}
 
-    return abs(left->voltage - right->voltage);
+std::string Component::getName() const {
+    return name;
+}
+Component::~Component(){
+
 }

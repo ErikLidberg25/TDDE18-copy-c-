@@ -5,14 +5,16 @@
 
 class Resistor : public Component {
 public:
-    // Constructor
-    Resistor(std::string const name, float res, Connection* const left, Connection* const right);
-    float calcCurrent() override;
-    void step(const float timestep) override;
+    // double
+    Resistor(std::string const name, double res, Connection* const left, Connection* const right);
+    double calcCurrent() override;
+    void step(const double timestep) override;
+     ~Resistor() = default;
 
 private:
  
-    float const Res;
+    double const Res;
 };
 
 #endif
+

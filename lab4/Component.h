@@ -7,13 +7,14 @@
 
 class Component{
 public:
-    Component(std::string const name, Connection* const l, Connection* const r);
-    virtual void step(float timeStep);
-    virtual float calcCurrent();
-    float calcVolt() const;
+    Component(std::string const name, Connection* const left, Connection* const right);
+    virtual void step(double timeStep)= 0;
+    virtual double calcCurrent() = 0;
+    double calcVolt() const;
     std::string getName() const;
     Connection getConns() const;
-    
+    virtual  ~Component() = 0;
+
 protected:
     Connection* left;
     Connection* right;

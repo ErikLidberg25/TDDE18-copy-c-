@@ -3,18 +3,19 @@
 #include <iostream>
 
 Battery::
-Battery(std::string const name, float Volt, Connection* const left, Connection* const right)
-: Component(name, left, right), Volt{Volt}
+    Battery(std::string const name, double const Volt, Connection *const left, Connection *const right)
+    : Component(name, left, right), Volt{Volt}
 {
-
 }
 
-float Battery::calcCurrent(){
+double Battery::calcCurrent()
+{
     return 0;
 }
+void Battery::step(double const timestep) {
 
-void Battery::step(float const timestep){
-   right->voltage = 0; //vi måste definera connection point på något sätt att när man kollar från batteriet
-   left->voltage =  Volt;
-    
+    right->voltage = 0;      // Negative terminal
+    left->voltage = Volt;    // Positive terminal
+
+  
 }

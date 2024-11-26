@@ -6,13 +6,14 @@
 
 class Capacitor : public Component{
 public:
-    Capacitor(std::string const name, Connection* const left, Connection* const right, float const Cap);
-    float calcCapacitance() const;
-    float calcCurrent() override;
-    void step(float const timeStep) override;
+    Capacitor(std::string const name, double const Cap, Connection* const left, Connection* const right);
+    double calcCurrent() override;
+    void step(double const timeStep) override;
+     ~Capacitor() = default;
 private:
-    float const Cap;
-    float stored;
+    double const Cap;
+    double stored;
 };
 
 #endif
+
