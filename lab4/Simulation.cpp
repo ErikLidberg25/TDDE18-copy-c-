@@ -10,7 +10,7 @@ void Simulate(std::vector<Component *> net, int no_itter, int no_lines, double t
     }
     std::cout << std::endl;
 
-    for (size_t i = 0; i < net.size(); ++i) {
+    for (size_t i{0}; i < net.size(); ++i) {
         std::cout << std::setw(6) << "Volt"
                   << std::setw(6) << "Curr" << " ";
     }
@@ -20,7 +20,7 @@ void Simulate(std::vector<Component *> net, int no_itter, int no_lines, double t
 
  
     // Simulate and print values
-    for (int i = 0; i <= no_itter; ++i) {
+    for (int i{0}; i <= no_itter; ++i) {
 
         for (Component *e : net) {
             e->step(timeStep); // Update each component for the current step
