@@ -15,7 +15,7 @@ double Component::calcVolt() const {
     return (std::fabs(left->voltage - right->voltage));
     
 }
-void evenOut(double &charge, Connection* &left, Connection* &right){
+void Component::evenOut(double & charge, Connection* const left, Connection* const right){
     if (left->voltage < right->voltage){
         left->voltage += charge;
         right->voltage -= charge;

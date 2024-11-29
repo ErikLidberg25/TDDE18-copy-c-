@@ -1,6 +1,7 @@
 #include "Capacitor.h"
 #include <cmath>
 
+
 Capacitor::
 Capacitor(std::string const name, double const Cap, Connection* const left, Connection* const right)
 :Component(name, left, right), Cap{Cap} 
@@ -8,12 +9,12 @@ Capacitor(std::string const name, double const Cap, Connection* const left, Conn
 
 }
 
-double Capacitor::calcCurrent(){
+double Capacitor::calcCurrent() const{
     return Cap * ((std::fabs(left->voltage-right->voltage) - stored));
 }
 
 void Capacitor::step(double const timeStep){
     double farad = calcCurrent()*timeStep;
-    evenOut(farad, left, right);
+    (*this).evenOut(farad, left, right);
     stored += farad;
 }

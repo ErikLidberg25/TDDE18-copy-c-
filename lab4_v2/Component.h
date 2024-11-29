@@ -10,12 +10,12 @@
 class Component{
 public:
     Component(std::string const name, Connection* const left, Connection* const right);
-    virtual void step(double timeStep)= 0;
-    virtual double calcCurrent() = 0;
+    virtual void step(double timeStep) = 0;
+    virtual double calcCurrent() const = 0;
     double calcVolt() const; 
     std::string getName() const;
-    virtual  ~Component() = 0;
-    void evenOut(double, Connection*, Connection* );
+    virtual  ~Component();
+    void evenOut(double &, Connection* const, Connection* const);
 
 protected:
     std::string const name;

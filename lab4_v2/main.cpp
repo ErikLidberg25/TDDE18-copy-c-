@@ -1,6 +1,7 @@
 #include "Battery.h"
 #include "Resistor.h"
 #include "Capacitor.h"
+#include "Connection.h"
 #include "Simulation.h"
 
 #include <iostream>

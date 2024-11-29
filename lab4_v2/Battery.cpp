@@ -11,8 +11,7 @@ Battery::
 {
 }
 
-double Battery::calcCurrent()
-{
+double Battery::calcCurrent() const{
     return 0;
 }
 void Battery::step(double const) {

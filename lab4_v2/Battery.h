@@ -9,8 +9,8 @@ class Battery : public Component{
 
 public:
     Battery(std::string const name, double const Volt, Connection* const left, Connection* const right);
-    double calcCurrent() override;
-    void step(double const timeStep) override;
+    double calcCurrent() const override ;
+    void step(double const) override;
     ~Battery() = default;
 
 private:

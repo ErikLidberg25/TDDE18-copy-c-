@@ -6,7 +6,7 @@ Resistor::Resistor(std::string const name, double Res, Connection* const left, C
     : Component(name, left, right), Res{Res} {
 }
 
-double Resistor::calcCurrent(){
+double Resistor::calcCurrent() const{
     return (std::fabs(left->voltage - right->voltage) / Res);
 }
 void Resistor::step(double const timeStep) {

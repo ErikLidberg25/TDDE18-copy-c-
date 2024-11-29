@@ -7,7 +7,7 @@
 class Capacitor : public Component{
 public:
     Capacitor(std::string const name, double const Cap, Connection* const left, Connection* const right);
-    double calcCurrent() override;
+    double calcCurrent() const override;
     void step(double const timeStep) override;
      ~Capacitor() = default;
 private:
