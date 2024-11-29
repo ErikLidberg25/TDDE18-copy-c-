@@ -10,17 +10,21 @@
 
 // TODO: Complementary work: Compiling your code with the  
 // "-Wall -Wextra -Wpedantic" flags should result in 0 warnings. 
+//Fixad!
 
 // TODO: Complementary work: Declare member functions not changing  
 // the state of the object as constant. Where though?
+//Fixad!
 
 // TODO: Complementary work: Use reference for input parameters of class 
 // types. If the input parameter isn't modified remember to make it constant as 
 // well. Where tough?
+//Fixad!
 
 // TODO: Complementary work neeed: Do not repeat similar code.
 // The code checking which connection has the highest/lowest value
 // in step() is the same in resistor and capacitor. Fixed
+//Fixad!
 
 // TODO: Complementary work: try/catch should only surround the                   
 // functions which can throw the exceptions (stod, stoi). If the inputted                
