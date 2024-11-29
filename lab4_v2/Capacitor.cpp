@@ -14,12 +14,6 @@ double Capacitor::calcCurrent(){
 
 void Capacitor::step(double const timeStep){
     double farad = calcCurrent()*timeStep;
-    if (left->voltage < right->voltage){
-        left->voltage += farad;
-        right->voltage -= farad;
-    }else{
-        right->voltage += farad;
-        left->voltage -= farad;
-    }
+    evenOut(farad, left, right);
     stored += farad;
 }

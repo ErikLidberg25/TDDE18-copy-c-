@@ -15,7 +15,7 @@ double Battery::calcCurrent()
 {
     return 0;
 }
-void Battery::step(double const timestep) {
+void Battery::step(double const) {
 
     right->voltage = 0;      // Negative terminal
     left->voltage = Volt;    // Positive terminal

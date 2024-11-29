@@ -15,11 +15,12 @@ public:
     double calcVolt() const; 
     std::string getName() const;
     virtual  ~Component() = 0;
+    void evenOut(double, Connection*, Connection* );
 
 protected:
+    std::string const name;
     Connection* left;
     Connection* right;
-    std::string const name;
 
 };
 

@@ -11,7 +11,7 @@
 // "using Connection = double" 
 
 
-class Connection {
+struct Connection {
 public:
     // Constructor
     Connection();

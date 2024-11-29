@@ -11,13 +11,5 @@ double Resistor::calcCurrent(){
 }
 void Resistor::step(double const timeStep) {
     double charge = (calcCurrent()*timeStep);
-
-    if(left->voltage < right->voltage){
-        left->voltage += charge;
-        right->voltage -= charge;
-    }else{
-        right->voltage += charge;
-        left->voltage -= charge;
-    }
-    
+    evenOut(charge, left, right);
 }

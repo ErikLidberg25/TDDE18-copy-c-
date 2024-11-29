@@ -11,15 +11,15 @@
 // "-Wall -Wextra -Wpedantic" flags should result in 0 warnings. 
 
 // TODO: Complementary work: Declare member functions not changing  
-// the state of the object as constant. 
+// the state of the object as constant. Where though?
 
 // TODO: Complementary work: Use reference for input parameters of class 
 // types. If the input parameter isn't modified remember to make it constant as 
-// well. 
+// well. Where tough?
 
 // TODO: Complementary work neeed: Do not repeat similar code.
 // The code checking which connection has the highest/lowest value
-// in step() is the same in resistor and capacitor
+// in step() is the same in resistor and capacitor. Fixed
 
 // TODO: Complementary work: try/catch should only surround the                   
 // functions which can throw the exceptions (stod, stoi). If the inputted                
@@ -102,30 +102,36 @@ void build_circut_3(int no_itter, int no_lines, double timeStep, double voltage)
 
 
 int main(int argc, char** argv){
-
+    int no_itter{};
+    int no_lines{};
+    double timeStep{};
+    double voltage {};
     if (argc == 5){
         try{
            
-            int no_itter{stoi(argv[1])};
-            int no_lines{stoi(argv[2])};
-            double timeStep{stod(argv[3])};
-            double voltage ={stod(argv[4])};
+            no_itter = stoi(argv[1]);
+            no_lines = stoi(argv[2]);
+            timeStep = stod(argv[3]);
+            voltage = stod(argv[4]);
             
-            build_circut_1( no_itter,  no_lines,  timeStep,  voltage);
-            std::cout<<std::endl;
-            build_circut_2( no_itter,  no_lines,  timeStep,  voltage);
-            std::cout<<std::endl;
-            build_circut_3( no_itter,  no_lines,  timeStep,  voltage);
-
+            
+            
 
         }catch(invalid_argument& e){
-            cerr << "Error in input" << endl;
+            cerr << "Error in input, it should be <int> <int> <double> <double>" << endl;
         }
+          build_circut_1( no_itter,  no_lines,  timeStep,  voltage);
+          std::cout<<std::endl;
+          build_circut_2( no_itter,  no_lines,  timeStep,  voltage);
+          std::cout<<std::endl;
+          build_circut_3( no_itter,  no_lines,  timeStep,  voltage);
     }else
     {
-        cerr << "Invalid number of arguments" << endl;
+        cerr << "Invalid number of arguments, it should be <Number of itterations> <Number of lines> " << 
+        "<Timestep> <Voltage>" << endl;
         return -1;
     }
+  
 
     return 0;
 }
