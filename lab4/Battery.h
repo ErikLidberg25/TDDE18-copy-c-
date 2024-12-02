@@ -13,10 +13,8 @@ public:
     void step(double const timeStep) override;
     ~Battery() = default;
 
-
-
 private:
-    double Volt;
+    double const Volt;
 };
 
 #endif

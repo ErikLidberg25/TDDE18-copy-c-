@@ -9,12 +9,6 @@
 
 using namespace std;
 
-using namespace std;
-void build_circut_1(int no_itter, int no_lines, double timeStep, double voltage);
-
-void deallocate_components(std::vector<Component*> net);
-
-
 
 void deallocate_components(std::vector<Component *> net){
     for (Component *e : net){
@@ -40,7 +34,7 @@ void build_circut_2(int no_itter, int no_lines, double timeStep, double voltage)
     Connection p, n, r , l;
     vector<Component*> net;
 
-    net.push_back(new Battery("Bat", 24.0, &p, &n));
+    net.push_back(new Battery("Bat", voltage, &p, &n));
     net.push_back(new Resistor("R1", 150, &p, &l));
     net.push_back(new Resistor("R2", 50, &p, &r));
     net.push_back(new Resistor("R3", 100, &l, &r));
@@ -57,7 +51,7 @@ void build_circut_2(int no_itter, int no_lines, double timeStep, double voltage)
 void build_circut_3(int no_itter, int no_lines, double timeStep, double voltage){
     Connection p, n, r , l;
     vector<Component*> net;
-    net.push_back(new Battery("Bat", 24.0, &p, &n));
+    net.push_back(new Battery("Bat", voltage, &p, &n));
     net.push_back(new Resistor("R1", 150, &p, &l));
     net.push_back(new Resistor("R2", 50, &p, &r));
     net.push_back(new Capacitor("C3", 1.0, &l, &r));

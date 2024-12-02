@@ -10,9 +10,7 @@ Component::Component(std::string const name, Connection*  left_L, Connection*  r
 double Component::calcVolt() const {
     
     return (std::fabs(left->voltage - right->voltage));
-   
     
-     
 }
 
 std::string Component::getName() const {

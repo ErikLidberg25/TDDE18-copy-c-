@@ -14,7 +14,7 @@
 
 // TODO: Complementary work: Declare member functions not changing  
 // the state of the object as constant. Where though?
-//Fixad!
+//Fixad! KSK
 
 // TODO: Complementary work: Use reference for input parameters of class 
 // types. If the input parameter isn't modified remember to make it constant as 
@@ -30,19 +30,23 @@
 // functions which can throw the exceptions (stod, stoi). If the inputted                
 // parameters are correct, the program should run without failure. 
 // Hint: Make sure to stop the program in a correct way such as return N, where N != 0. 
+//Fixat!
 
 // TODO: Complementary work: Error messages should be descriptive  
 // in such a way that the user can correct their input without retrying  
 // multiple times. 
-// 
+//Fixat!
 // Hint: You will need multiple try-catch blocks. There is currently no 
 // way for the user to know what they did wrong and where. 
+//Fixat!
 
 // TODO: Complementary work: Programs should not accept negative 
 // values for arguments where it doesn't make sense. 
+//Fixat!
 
 // TODO: Complementary work: Not all exceptions from stoi/stod are handled. 
 // Hint: You can see the exceptions that a function can throw on cppreference 
+//Fixat!
 
 
 
@@ -113,18 +117,64 @@ int main(int argc, char** argv){
     double voltage {};
     if (argc == 5){
         try{
-           
             no_itter = stoi(argv[1]);
-            no_lines = stoi(argv[2]);
-            timeStep = stod(argv[3]);
-            voltage = stod(argv[4]);
-            
-            
-            
-
+            if (no_itter <= 0){
+                throw std::invalid_argument("");
+                return -1;
+            }   
         }catch(invalid_argument& e){
-            cerr << "Error in input, it should be <int> <int> <double> <double>" << endl;
+            cerr << "Error in input, number of itterations should be a positive integer" << endl;
+            return -1;
+        }catch(out_of_range& e){
+            cerr << "Error in input, number of itterations is to long" << endl;
+            return -1;
         }
+
+        try{   
+            no_lines = stoi(argv[2]);
+            if (no_lines <= 0){
+                throw std::invalid_argument("");
+                return -1;
+            }
+        }catch(invalid_argument& e){
+            cerr << "Error in input, number of lines should be a positive integer" << endl;
+            return -1;
+        }catch(out_of_range& e){
+            cerr << "Error in input, number of lines is to long" << endl;
+            return -1;
+        }
+
+
+        try{
+            timeStep = stod(argv[3]);
+            if (timeStep <= 0){
+                throw std::invalid_argument("");
+                return -1;
+            }       
+        }catch(invalid_argument& e){
+            cerr << "Error in input, time step should be a positive double" << endl;
+            return -1;
+        }catch(out_of_range& e){
+            cerr << "Error in input, time step is to long" << endl;
+            return -1;
+        }
+
+        try{  
+           voltage = stod(argv[4]);
+            if (voltage <= 0){
+                throw std::invalid_argument("");
+                return -1;
+            }
+        }catch(invalid_argument& e){
+            cerr << "Error in input, voltage should be a positive double" << endl;
+            return -1;
+        }catch(out_of_range& e){
+            cerr << "Error in input, voltage is to long" << endl;
+            return -1;
+        }
+
+
+
           build_circut_1( no_itter,  no_lines,  timeStep,  voltage);
           std::cout<<std::endl;
           build_circut_2( no_itter,  no_lines,  timeStep,  voltage);
