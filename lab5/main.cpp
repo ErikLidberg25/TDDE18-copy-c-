@@ -22,7 +22,8 @@ void print(list<string> &  List_Of_Words){
 }
 
 bool comp(pair<string, int> a, pair<string, int> b) {
-    return get<1>(a) >= get<1>(b);
+    cout << "R25" << endl;
+    return a.second >= b.second;
 }
 
 //https://en.cppreference.com/w/cpp/container/map -- Kolla <
@@ -35,8 +36,9 @@ void frequency(list<string> &  List_Of_Words){
 
     //transform(dict.begin(), dict.end(), values.begin(), [](auto pair){return pair.first, pair.second;});
 
-
-    sort(values.begin(), values.end(), comp);    
+    cout << "R38" << endl;
+    sort(values.begin(), values.end(), comp);
+    cout << "R40" << endl;    
     for(const auto& elem : dict)
     {
         std::cout << elem.first << " " << dict[elem.first] << "\n";
