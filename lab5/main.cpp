@@ -4,7 +4,9 @@
 
 #include <vector>
 #include <list>
-#include <map>
+#include <unordered_map>
+
+
 
 #include <iterator>
 #include <algorithm> 
@@ -12,37 +14,44 @@
 
 using namespace std;
 
-void flagSelector(vector<string> & arguments, list<string> & List_Of_Words);
 
-void print(vector<string> & arguments, list<string> &  List_Of_Words){
+
+void print(list<string> &  List_Of_Words){
     copy(List_Of_Words.begin(), List_Of_Words.end(),
-               std::ostream_iterator<string>(std::cout, "\n"));
-    flagSelector(arguments, List_Of_Words);
+               std::ostream_iterator<string>(std::cout, " "));
 }
 
+bool comp(pair<string, int> a, pair<string, int> b) {
+    return get<1>(a) >= get<1>(b);
+}
 
-
-
-void frequency(vector<string> & arguments, list<string> &  List_Of_Words){
+//https://en.cppreference.com/w/cpp/container/map -- Kolla <
+void frequency(list<string> &  List_Of_Words){
   
-    map<string, int> dict;
+    unordered_map<string, int> dict;
+    for_each(List_Of_Words.begin(), List_Of_Words.end(), [&dict](string &e){dict[e]++;});
+
+    vector<pair<string, int>> values{dict.begin(), dict.end()};
+
+    //transform(dict.begin(), dict.end(), values.begin(), [](auto pair){return pair.first, pair.second;});
 
 
-
-
-
-    flagSelector(arguments, List_Of_Words);
+    sort(values.begin(), values.end(), comp);    
+    for(const auto& elem : dict)
+    {
+        std::cout << elem.first << " " << dict[elem.first] << "\n";
+    }
 }
 
 
 
 
-void flagSelector(vector<string> & arguments, list<string> & List_Of_Words){
+void flagSelector(string & arguments, list<string> & List_Of_Words){
 
-    unsigned long int eq{arguments[0].find('=')}; 
+    unsigned long int eq{arguments.find('=')}; 
     //string flag{ arguments[0]};
-    string flag{arguments[0].substr(0, eq)}; //Get flag 
-    string parameters{arguments[0].substr(eq+1, arguments[0].length())}; //Get parameters
+    string flag{arguments.substr(0, eq)}; //Get flag 
+    string parameters{arguments.substr(eq+1, arguments.length())}; //Get parameters
     
     cout << flag << endl;
     cout << parameters << endl;
@@ -53,11 +62,11 @@ void flagSelector(vector<string> & arguments, list<string> & List_Of_Words){
     }else if(flag == "--print"){
         //cout << "print" << endl;
         arguments.erase(arguments.begin());
-        print(arguments, List_Of_Words);
+        print(List_Of_Words);
     }else if(flag == "--frequency"){
         //cout << "frequency" << endl;
         arguments.erase(arguments.begin());
-        frequency(arguments, List_Of_Words);
+        frequency(List_Of_Words);
     }else if(flag == "--table"){
         arguments.erase(arguments.begin()); 
         cout << "table" << endl;
@@ -69,12 +78,6 @@ void flagSelector(vector<string> & arguments, list<string> & List_Of_Words){
         cout << "remove" << endl;
     }
     
-
-    cout <<"Remaining flags: "<< endl;
-    for (const auto& arg : arguments) {
-        std::cout << arg << std::endl;
-    }
-    //flagSelector(arguments, List_Of_Words);
 }
 
 
@@ -99,18 +102,8 @@ int main(int argc, char* argv[]){
     list<string> List_Of_Words((istream_iterator<string>(readFile)),
                                 istream_iterator<string>());//Reads from file 
 
-    // for (const auto& l : List_Of_Words) {
-    //     std::cout << l << std::endl;
-    // }
-    flagSelector(arguments, List_Of_Words);
-    
-    
-    //Läs argument till och med inga argument kvar
-    //Kalla på funktion utifrån flagga
 
-
-
-
+    for_each(arguments.begin(),arguments.end(), [&List_Of_Words](string &e){flagSelector(e, List_Of_Words);});
         
     return 0;
 }
