@@ -58,6 +58,16 @@ void stringParser(string & whole, string & part1, string & part2, char divider){
 }
 
 
+void substitute(ifstream readFile, string parameter){
+    string oldWord{};
+    string newWord{};
+    stringParser(parameter, oldWord, newWord, '+');
+
+
+    list<string> List_Of_Words = fileToList(readFile);
+    ostream 
+
+}
 
 
 
@@ -65,32 +75,30 @@ void flagSelector(string & arguments, ifstream & readFile){
     string flag{};
     string parameters{};
 
+    readFile.clear();
+    readFile.seekg(0,ios::beg);
+
     stringParser(arguments, flag, parameters, '=');
-    cout << flag << endl;
-    cout << parameters << endl;
+    //cout << flag << endl;
+    //cout << parameters << endl;
 
     if (arguments.empty()){
         cout << "no more args" << endl;
         return;
     }else if(flag == "--print"){
-        //cout << "print" << endl;
         arguments.erase(arguments.begin());
         print(readFile);
     }else if(flag == "--frequency"){
-        //cout << "frequency" << endl;
         arguments.erase(arguments.begin());
         frequency(readFile);
     }else if(flag == "--table"){
         arguments.erase(arguments.begin()); 
         table(readFile);
-        //cout << "table" << endl;
     }else if(flag == "--substitute"){
         arguments.erase(arguments.begin());
-        //substitute(readFile, parameters);
-        //cout << "substitute" << endl;
+        substitute(readFile, parameters);
     }else if(flag == "--remove"){
         arguments.erase(arguments.begin());
-        cout << "remove" << endl;
     }
     
 }
@@ -109,13 +117,8 @@ int main(int argc, char* argv[]){
     }
 
     vector<string> arguments(argv + 2, argv + argc); 
-
-    //for (const auto& arg : arguments) {
-      //  std::cout << arg << std::endl;
-    //}
-
     
-    for_each(arguments.begin(),arguments.end(), [&readFile](string &e){flagSelector(e, readFile); cout<<"==============================="<<endl;});
+    for_each(arguments.begin(),arguments.end(), [&readFile](string &e){flagSelector(e, readFile); cout << "===============================" << endl;});
         
     return 0;
 }
