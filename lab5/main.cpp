@@ -13,40 +13,41 @@
 using namespace std;
 
 list<string> fileToList(ifstream & readFile){
-    list<string> List_Of_Words((istream_iterator<string>(readFile)),
+    list<string> text((istream_iterator<string>(readFile)),
                                 istream_iterator<string>());//Reads from file 
-    return List_Of_Words;
+    return text;
 }
 
-void print(list<string> List_Of_Words){
+void print(list<string> text){
     
-    copy(List_Of_Words.begin(), List_Of_Words.end(),
+    copy(text.begin(), text.end(),
                std::ostream_iterator<string>(std::cout, " "));
 }
 
 
-void tableHelper(list<string> List_Of_Words, bool (*f)(pair<string, int> a, pair<string, int>)){ //sorts, by parameter, and prints table
+void tableHelper(list<string> text, bool (*f)(pair<string, int> a, pair<string, int>)){ //sorts, by parameter, and prints table
     unordered_map<string, int> dict;
-    for_each(List_Of_Words.begin(), List_Of_Words.end(), [&dict](string &e){dict[e]++;});
+    for_each(text.begin(), text.end(), [&dict](string &e){dict[e]++;});
     vector<pair<string, int>> values{dict.begin(), dict.end()};
-    //transform(dict.begin(), dict.end(), values.begin(), [](auto pair){return pair.first, pair.second;});
     sort(values.begin(), values.end(), f);
-    for(const auto& elem : values)
-    {
+
+    std::for_each(values.begin(), values.end(), [](const std::pair<string, int> & elem) {
+
         std::cout << elem.first << " " << elem.second << "\n";
-    }
+    
+    });
 }
 
 //https://en.cppreference.com/w/cpp/container/map -- Kolla <
-void frequency(list<string> List_Of_Words){
+void frequency(list<string> text){
     auto lambda = [] (pair<string, int> a, pair<string, int> b) {return a.second > b.second;}; 
-    tableHelper(List_Of_Words, lambda);
+    tableHelper(text, lambda);
    
 }
 
-void table(list<string> List_Of_Words){
+void table(list<string> text){
     auto lambda = [] (pair<string, int> a, pair<string, int> b) {return a.first < b.first;};
-     tableHelper(List_Of_Words, lambda);
+     tableHelper(text, lambda);
 }
 
 void stringParser(string & whole, string & part1, string & part2, char divider){
@@ -56,48 +57,46 @@ void stringParser(string & whole, string & part1, string & part2, char divider){
     part2 = whole.substr(eq+1, whole.length()); //Get parameters
 }
 
-void replaces(string oldWord, string newWord, list<string> List_Of_Words, string fileName){
+void replaces(string oldWord, string newWord, list<string> text){
      cout << "Gammalt: " << oldWord << "\n"
          << "Nytt: " << newWord << endl;
     
     
-    replace(List_Of_Words.begin(), List_Of_Words.end(), oldWord, newWord);
+    replace(text.begin(), text.end(), oldWord, newWord);
     
 
-    string temp{"test2.txt"};
-    ofstream writeFile(temp);
+    // string temp{"test2.txt"};
+    // ofstream writeFile(temp);
+    
+    // std::for_each(text.begin(), text.end(), [&writeFile](const std::string& item) {
+    // if (item != ""){
+    //     writeFile << item << " ";
+    // }
+    // });
 
-
-
-    std::for_each(List_Of_Words.begin(), List_Of_Words.end(), [&writeFile](const std::string& item) {
-    if (item != ""){
-        writeFile << item << " ";
-    }
-    });
-
-    writeFile << endl;
+    // writeFile << endl;
 
     writeFile.close();
 
 }
 
 
-void substitute(list<string> List_Of_Words, string parameter, string fileName){
+void substitute(list<string> text, string parameter, string fileName){
     string oldWord{};
     string newWord{};
 
     stringParser(parameter, oldWord, newWord, '+');
 
-    replaces(oldWord, newWord, List_Of_Words, fileName);
+    replaces(oldWord, newWord, text);
 }
 
 
-void remove(list<string> List_Of_Words, string parameter, string fileName){
-    replaces(parameter, "", List_Of_Words, fileName);
+void remove(list<string> text, string parameter, string fileName){
+    replaces(parameter, "", text);
 }
 
 
-void flagSelector(string & arguments, list<string> List_Of_Words, string file){
+void flagSelector(string & arguments, list<string> text){
 
     string flag{};
     string parameters{};
@@ -108,20 +107,16 @@ void flagSelector(string & arguments, list<string> List_Of_Words, string file){
         cout << "no more args" << endl;
         return;
     }else if(flag == "--print"){
-        arguments.erase(arguments.begin());
-        print(List_Of_Words);
+        print(text);
     }else if(flag == "--frequency"){
-        arguments.erase(arguments.begin());
-        frequency(List_Of_Words);
+        frequency(text);
     }else if(flag == "--table"){
-        arguments.erase(arguments.begin()); 
-        table(List_Of_Words);
+ 
+        table(text);
     }else if(flag == "--substitute"){
-        arguments.erase(arguments.begin());
-        substitute(List_Of_Words, parameters, file);
+        substitute(text, parameters);
     }else if(flag == "--remove"){
-        arguments.erase(arguments.begin());
-        remove(List_Of_Words, parameters, file);
+        remove(text, parameters);
     } 
 }
 
@@ -137,15 +132,14 @@ int main(int argc, char* argv[]){
     if (!readFile){
         cerr << "Error: Unable to open file!" << endl;
     }
-    list<string> List_Of_Words((istream_iterator<string>(readFile)),
+    list<string> text((istream_iterator<string>(readFile)),
                                 istream_iterator<string>());//Reads from file 
 
     readFile.close();
     vector<string> arguments(argv + 2, argv + argc); 
 
-    for_each(arguments.begin(),arguments.end(), 
-    [&List_Of_Words, file](string &e){flagSelector(e, List_Of_Words, file); 
-    cout << "===============================" << endl;});
+    for_each(arguments.begin(),arguments.end(), [&text](string &e){flagSelector(e, text); 
+    cout << "\n" << "===============================" << endl;});
         
     return 0;
 }
