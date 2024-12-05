@@ -57,42 +57,67 @@ void stringParser(string & whole, string & part1, string & part2, char divider){
     part2 = whole.substr(eq+1, whole.length()); //Get parameters
 }
 
-void replaces(string oldWord, string newWord, list<string> text){
-     cout << "Gammalt: " << oldWord << "\n"
-         << "Nytt: " << newWord << endl;
+// void replaces(string oldWord, string newWord, list<string> text){
+//      cout << "Gammalt: " << oldWord << "\n"
+//          << "Nytt: " << newWord << endl;
     
     
-    replace(text.begin(), text.end(), oldWord, newWord);
+//     replace(text.begin(), text.end(), oldWord, newWord);
     
 
-    // string temp{"test2.txt"};
-    // ofstream writeFile(temp);
+//     // string temp{"test2.txt"};
+//     // ofstream writeFile(temp);
     
-    // std::for_each(text.begin(), text.end(), [&writeFile](const std::string& item) {
-    // if (item != ""){
-    //     writeFile << item << " ";
-    // }
-    // });
+//     // std::for_each(text.begin(), text.end(), [&writeFile](const std::string& item) {
+//     // if (item != ""){
+//     //     writeFile << item << " ";
+//     // }
+//     // });
 
-    // writeFile << endl;
-
-    writeFile.close();
-
-}
+//     // writeFile << endl;
 
 
-void substitute(list<string> text, string parameter, string fileName){
+// }
+
+
+
+//void replaces(string oldWord, string newWord, list<string> text){
+//      cout << "Gammalt: " << oldWord << "\n"
+//          << "Nytt: " << newWord << endl;
+    
+    
+//     replace(text.begin(), text.end(), oldWord, newWord);
+    
+
+//     // string temp{"test2.txt"};
+//     // ofstream writeFile(temp);
+    
+//     // std::for_each(text.begin(), text.end(), [&writeFile](const std::string& item) {
+//     // if (item != ""){
+//     //     writeFile << item << " ";
+//     // }
+//     // });
+
+//     // writeFile << endl;
+
+
+// }
+
+
+void substitute(list<string> & text, string parameter){
     string oldWord{};
     string newWord{};
 
     stringParser(parameter, oldWord, newWord, '+');
-
-    replaces(oldWord, newWord, text);
+    replace(text.begin(), text.end(), oldWord, newWord);
+    print(text);
+    //replaces(oldWord, newWord, text);
 }
 
-
-void remove(list<string> text, string parameter, string fileName){
-    replaces(parameter, "", text);
+void removes(list<string> & text, string const & parameter){
+    cout << parameter << endl;
+    text.remove(parameter);
+    print(text);
 }
 
 
@@ -114,9 +139,9 @@ void flagSelector(string & arguments, list<string> text){
  
         table(text);
     }else if(flag == "--substitute"){
-        substitute(text, parameters);
+        text = substitute(text, parameters);
     }else if(flag == "--remove"){
-        remove(text, parameters);
+        text = removes(text, parameters);
     } 
 }
 
