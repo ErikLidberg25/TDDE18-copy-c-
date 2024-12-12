@@ -14,7 +14,7 @@ using namespace std;
 
 
 void print(list<string> text){
-    
+    //Easy to use...
     copy(text.begin(), text.end(),
                std::ostream_iterator<string>(std::cout, " "));
 }
@@ -22,25 +22,19 @@ void print(list<string> text){
 void tableHelper(list<string> text, bool (*f)(pair<string, int> a, pair<string, int>)){ //Sorts by function pointer, 
                                                                                         //and prints table as specified
                                                                                         //by the sorted order
-    unordered_map<string, int> dict;
+    unordered_map<string, int> dict; //Nice with key pairs and easy to count in for each
     for_each(text.begin(), text.end(), [&dict](string &e){dict[e]++;});
-    vector<pair<string, int>> values{dict.begin(), dict.end()};  
-    sort(values.begin(), values.end(), f);  //This is unnacessary for the lexografichal case
+    vector<pair<string, int>> values{dict.begin(), dict.end()};  //Easier to sort
+
+    sort(values.begin(), values.end(), f);  //This is unnacessary for the lexografical case
                                             //Since unorderd_map is already sorted
                                             //But function pointer is cool
                                             //And scaleble... But mostly cool
-
-    std::for_each(values.begin(), values.end(), [](const std::pair<string, int> & elem) {
-
-        std::cout << elem.first << " " << elem.second << "\n";
-    
-    });
 }
 
 void frequency(list<string> text){
     auto lambda = [] (pair<string, int> a, pair<string, int> b) {return a.second > b.second;}; //Lambda function to sort by size
     tableHelper(text, lambda);
-   
 }
 
 void table(list<string> text){
@@ -66,27 +60,21 @@ void substitute(list<string> & text, string parameter){
         return;
     }
     
-    replace(text.begin(), text.end(), oldWord, newWord); //Kanske kolla om oldWord finns i lista
-    print(text);
-    //replaces(oldWord, newWord, text);
+    replace(text.begin(), text.end(), oldWord, newWord); //Replace is safe, won't crash if oldWord not in list 
 }
 
-void remove(list<string> & text, string const & parameter){//Not recursive
-    text.remove(parameter);
-    print(text);
+void remove(list<string> & text, string const & parameter){ //Not recursive
+    text.remove(parameter); //Remove is safe, won't crash if parameter not in list
 }
 
 
 
 void flagSelector(string & arguments, list<string> & text){ //Select correct method depending on argument
     
-
     string flag{};
     string parameters{};
 
-    
-    stringParser(arguments, flag, parameters, '='); 
-    
+    stringParser(arguments, flag, parameters, '='); //Splits argument into flag and parameter, removes divider  
 
     if (arguments.empty()){
         cout << "no more args" << endl;
@@ -127,6 +115,8 @@ int main(int argc, char* argv[]){
         cerr << "Error: Unable to open file!" << endl;
         return -1;
     }
+
+    //Single pass input iterator, good enough
       
     list<string> text((istream_iterator<string>(readFile)),
                                 istream_iterator<string>()); //Read from file to text 
