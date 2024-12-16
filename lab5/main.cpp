@@ -1,9 +1,9 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-
-#include <vector>
+#include <iomanip>
 #include <list>
+#include <vector>
 #include <unordered_map>
 
 #include <iterator>
@@ -17,12 +17,15 @@ void print(list<string> text){
     //Easy to use...
     copy(text.begin(), text.end(),
                std::ostream_iterator<string>(std::cout, " "));
+    cout << endl;
 }
 
-void tableHelper(list<string> text, bool (*f)(pair<string, int> a, pair<string, int>)){ //Sorts by function pointer, 
+void tableHelper(list<string> & text, bool (*f)(pair<string, int> a, pair<string, int>)){ //Sorts by function pointer, 
                                                                                         //and prints table as specified
                                                                                         //by the sorted order
+
     unordered_map<string, int> dict; //Nice with key pairs and easy to count in for each
+
     for_each(text.begin(), text.end(), [&dict](string &e){dict[e]++;});
     vector<pair<string, int>> values{dict.begin(), dict.end()};  //Easier to sort
 
@@ -30,15 +33,31 @@ void tableHelper(list<string> text, bool (*f)(pair<string, int> a, pair<string, 
                                             //Since unorderd_map is already sorted
                                             //But function pointer is cool
                                             //And scaleble... But mostly cool
+
+    auto range = std::max_element(values.begin(), values.end(), [](const pair<string, int> & elem1, const pair<string, int> & elem2)
+    {
+        return elem1.first.size() < elem2.first.size();
+    });
+
+    std::for_each(values.begin(), values.end(), [&range](const std::pair<string, int> & elem) {
+
+        cout << setw(range->first.size()) << elem.first << " " << elem.second << "\n";
+    
+    });
+    cout << endl;
+
 }
 
-void frequency(list<string> text){
+void frequency(list<string> & text){
     auto lambda = [] (pair<string, int> a, pair<string, int> b) {return a.second > b.second;}; //Lambda function to sort by size
+       cout << std::right;
     tableHelper(text, lambda);
+    
 }
 
-void table(list<string> text){
+void table(list<string> & text){
     auto lambda = [] (pair<string, int> a, pair<string, int> b) {return a.first < b.first;}; //Lamba function to sort lexograficly
+    cout <<std::left;
     tableHelper(text, lambda);
 }
 
@@ -63,7 +82,9 @@ void substitute(list<string> & text, string parameter){
     replace(text.begin(), text.end(), oldWord, newWord); //Replace is safe, won't crash if oldWord not in list 
 }
 
-void remove(list<string> & text, string const & parameter){ //Not recursive
+
+
+void remove(list<string> & text, string const & parameter){ //Not recursive...
     text.remove(parameter); //Remove is safe, won't crash if parameter not in list
 }
 
@@ -94,7 +115,6 @@ void flagSelector(string & arguments, list<string> & text){ //Select correct met
         return; 
     }
 }
-
 
 
 
@@ -142,9 +162,7 @@ int main(int argc, char* argv[]){
             flagSelector(e, text);
         } catch (const exception &ex) {
             cerr << "Error: " << ex.what() << endl;
-        }
-        cout << "\n==============================================================" << endl;
-        });
+        }});
         
     return 0;
 }
