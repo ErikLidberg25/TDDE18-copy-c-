@@ -12,6 +12,14 @@
 
 using namespace std;
 
+// TODO: Complementary work: Your program needs to handle unknown or 
+// malformed flags or parameters. It should be clear to the user when they have 
+// done something incorrect. 
+//  
+// Ex:  
+// “--print=100” is not a valid argument 
+// “--remove” is not a valid argument 
+// "--print --frequency=5"
 
 void print(list<string> text){
     //Easy to use...
@@ -57,7 +65,7 @@ void frequency(list<string> & text){
 
 void table(list<string> & text){
     auto lambda = [] (pair<string, int> a, pair<string, int> b) {return a.first < b.first;}; //Lamba function to sort lexograficly
-    cout <<std::left;
+    cout << std::left;
     tableHelper(text, lambda);
 }
 
@@ -72,13 +80,21 @@ void stringParser(string & whole, string & part1, string & part2, char divider){
 void substitute(list<string> & text, string parameter){
     string oldWord{};
     string newWord{};
+
+    //cout << parameter << parameter.find('+') << ' ' <<  parameter.length() << endl;
+
+    if (parameter.find('+') == parameter.length()-1 or parameter.find('+') == 0){
+        cerr << "Invalid argument. --substitute takes argument by ex. <--substitute=Hello+Hi>" << endl;
+        return;
+    }
+
     try {
         stringParser(parameter, oldWord, newWord, '+');
     } catch (const invalid_argument &e) {
         cerr << "Error: " << e.what() << endl;
         return;
     }
-    
+
     replace(text.begin(), text.end(), oldWord, newWord); //Replace is safe, won't crash if oldWord not in list 
 }
 
@@ -98,18 +114,43 @@ void flagSelector(string & arguments, list<string> & text){ //Select correct met
     stringParser(arguments, flag, parameters, '='); //Splits argument into flag and parameter, removes divider  
 
     if (arguments.empty()){
-        cout << "no more args" << endl;
+        cout << "No args" << endl;
         return;
     }else if(flag == "--print"){
-        print(text);
+        if (parameters == "--print"){
+            print(text);
+        }else{
+            cerr << "--print does not have a valid argument" << endl;
+            return;
+        } 
     }else if(flag == "--frequency"){
-        frequency(text);
+        if (parameters == "--frequency"){
+            frequency(text);    
+        }else{
+            cerr << "--frequency does not have a valid argument" << endl;
+            return;
+        } 
     }else if(flag == "--table"){
-        table(text);
+        if (parameters == "--table"){
+            table(text);    
+        }else{
+            cerr << "--table does not have a valid argument" << endl;
+            return;
+        } 
     }else if(flag == "--substitute"){
-        substitute(text, parameters);
+        if (parameters != "--substitute" and parameters.length() > 0){    
+           substitute(text, parameters);
+        }else{
+            cerr << "Missing argument. --substitute takes argument by ex. =Hello+Hi" << endl;
+            return;
+        } 
     }else if(flag == "--remove"){
-        remove(text, parameters);
+        if (parameters != "--remove" and parameters.length() > 0){    
+            remove(text, parameters);
+        }else{
+            cerr << "Missing argument. --remove takes argument by ex. =Hello" << endl;
+            return;
+        } 
     }else{
         cerr << "Flag: " << flag << " does not exist" << endl;
         return; 
